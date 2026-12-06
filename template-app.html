@@ -388,7 +388,7 @@ function paintFavBtn(){
 }
 
 /* ---------- 索引 ---------- */
-const yearOf = c => (typeof c.year==='number' && c.year>0) ? c.year : null;
+const yearOf = c => ('sortYear' in c) ? ((typeof c.sortYear==='number'&&c.sortYear>0)?c.sortYear:null) : ((typeof c.year==='number'&&c.year>0)?c.year:null);
 /* 品牌按旗下最新机型年份排序，品牌内按机型年份倒序（缺年份沉底） */
 const BRAND_NEW = {};
 D.cameras.forEach(c=>{ const y=yearOf(c); if (y && (!BRAND_NEW[c.brand] || y>BRAND_NEW[c.brand])) BRAND_NEW[c.brand]=y; });

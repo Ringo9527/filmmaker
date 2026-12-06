@@ -139,11 +139,14 @@ for c in os_cam:
     cameras.append({
         'id': c.get('id'), 'brand': fix_brand(c.get('manufacturer')), 'model': fix_model(fix_brand(c.get('manufacturer')), c.get('model')),
         'type': c.get('type'), 'year': c.get('releaseYear'),
+
         'sensor': {'f': s.get('format'), 'w': s.get('widthMm'), 'h': s.get('heightMm'),
                    'diag': s.get('diagonalMm')},
         'netflix': bool(c.get('netflixApproved')), 'maxFps': c.get('maxFps'),
         'modes': modes, 'gates': gts,
     })
+    if 'sortYear' in c:
+        cameras[-1]['sortYear'] = c['sortYear']
 have = {ckey(c['brand'], c['model']) for c in cameras}
 for c in pp_cam:  # PP 独有机身（老胶片机等），只给画幅门
     if ckey(c.get('brand'), c.get('model')) in have:

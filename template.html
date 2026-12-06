@@ -142,7 +142,7 @@ $('#cnt').textContent = `${D.meta.cameras} 机身 · ${D.meta.lensSeries} 系列
 
 /* ---------- 索引 ---------- */
 // 全新 → 最旧；缺年份的放最后，同年按品牌+型号稳定排序
-const yearOf = c => (typeof c.year === 'number' && c.year > 0) ? c.year : null;
+const yearOf = c => ('sortYear' in c) ? ((typeof c.sortYear==='number'&&c.sortYear>0)?c.sortYear:null) : ((typeof c.year==='number'&&c.year>0)?c.year:null);
 D.cameras.sort((a,b)=>{
   const ya = yearOf(a), yb = yearOf(b);
   if (ya !== yb){ if (ya===null) return 1; if (yb===null) return -1; return yb - ya; }
