@@ -64,6 +64,7 @@ fx5_os = {
     'name': 'Sony FX5 (ILME-FX5/ILME-FX5B)',
     'type': 'digital_cinema',
     'releaseYear': 2026,
+    'sortYear': None,  # 不参与年份排序（避免把 Sony 顶到第一）
     'status': 'current',
     'sensor': {
         'format': 'Full Frame (Exmor RS stacked CMOS)',
