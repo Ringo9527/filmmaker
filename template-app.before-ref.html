@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>器材库 · 机身 / 镜头 / 计算</title>
+<style>
+:root{
+  --bg:#000; --s1:#1c1c1e; --s2:#2c2c2e; --s3:#3a3a3c;
+  --fg:#fff; --dim:#8e8e93; --dim2:#636366;
+  --line:rgba(255,255,255,.09);
+  --ok:#30d158; --warn:#ff453a; --blue:#0a84ff; --amber:#ffd60a;
+  --safe-b:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB",sans-serif;
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,select{font:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;position:relative;background:var(--bg)}
+@media(min-width:700px){ .app{box-shadow:0 0 0 1px var(--line)} }
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;z-index:40;height:46px;display:flex;align-items:center;gap:10px;
+  padding:0 14px;background:rgba(0,0,0,.82);backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:.5px solid var(--line)}
+.top .back{display:none;align-items:center;gap:2px;color:var(--blue);font-size:16px;margin-left:-4px}
+.top.has-back .back{display:flex}
+.top.has-back .ttl{text-align:left;margin-left:2px}
+.top .ttl{font-size:15px;font-weight:600;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .rt{display:flex;gap:14px;align-items:center;min-width:22px;justify-content:flex-end}
+.top .ico{width:22px;height:22px;display:block;color:var(--dim)}
+
+/* ---------- 列表页 ---------- */
+main{padding-bottom:calc(74px + var(--safe-b))}
+.lg{font-size:32px;font-weight:700;letter-spacing:-.5px;padding:14px 16px 6px}
+.lg small{font-size:12px;font-weight:400;color:var(--dim);letter-spacing:0;margin-left:8px}
+.search{margin:2px 16px 10px;display:flex;align-items:center;gap:7px;background:var(--s1);
+  border-radius:10px;padding:8px 10px}
+.search svg{width:15px;height:15px;color:var(--dim);flex:none}
+.search input{flex:1;background:none;border:0;outline:none;color:var(--fg);font-size:16px;min-width:0}
+.search input::placeholder{color:var(--dim2)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font-size:13px;padding:6px 12px;border-radius:16px;background:var(--s1);color:var(--dim)}
+.chips button.on{background:var(--fg);color:#000;font-weight:600}
+.gsec{position:relative}
+.grp{position:sticky;top:46px;z-index:10;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);
+  padding:7px 16px 5px;font-size:12px;color:var(--dim);letter-spacing:.4px}
+.grp b{color:var(--fg);font-weight:600}
+.row{display:flex;align-items:center;gap:11px;padding:11px 16px;border-bottom:.5px solid var(--line);min-height:56px}
+.row:active{background:var(--s1)}
+.row .lead{flex:none;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;letter-spacing:.2px;background:var(--s2);color:var(--dim);text-align:center;line-height:1.05}
+.row .mid{flex:1;min-width:0}
+.row .n{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:12.5px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .chev{flex:none;color:var(--dim2);font-size:17px;margin-left:2px}
+.empty{padding:44px 16px;text-align:center;color:var(--dim2);font-size:14px}
+
+/* ---------- 详情 ---------- */
+.banner{padding:16px 16px 15px;position:relative;overflow:hidden}
+.banner .brand{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.85}
+.banner .name{font-size:27px;font-weight:700;letter-spacing:-.4px;line-height:1.16;margin-top:3px;padding-right:64px}
+.banner .sub{font-size:12.5px;opacity:.82;margin-top:5px}
+.banner .acts{position:absolute;right:14px;top:14px;display:flex;gap:15px}
+.banner .acts svg{width:21px;height:21px;display:block}
+.hl{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px;margin-top:10px}
+.hl span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:9px;background:var(--s2);color:var(--fg)}
+.hl span .fmt{margin:0}
+h2.sec{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);
+  margin:20px 16px 8px;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
+.pill{background:var(--s2);border-radius:10px;padding:9px 12px;font-size:14.5px;font-weight:500;
+  display:flex;flex-direction:column;gap:1px;min-width:84px;text-align:left;color:var(--fg)}
+.pill em{font-style:normal;font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.2px}
+.box{margin:0 16px;background:var(--s1);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:.5px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dim);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.more{margin:8px 16px 0;font-size:13.5px;color:var(--blue);padding:6px 0}
+.note{color:var(--dim2);font-size:11.5px;line-height:1.6;margin:8px 16px 0}
+.card{margin:0 16px;background:var(--s1);border-radius:12px;padding:13px}
+.field{margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:5px}
+select,input[type=number]{width:100%;background:var(--s2);border:0;color:var(--fg);
+  border-radius:9px;padding:11px 12px;outline:none;-webkit-appearance:none;appearance:none;font-size:15px}
+select{background-image:linear-gradient(45deg,transparent 50%,#8e8e93 50%),linear-gradient(135deg,#8e8e93 50%,transparent 50%);
+  background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;padding-right:30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.out{margin-top:11px;background:#0a0a0a;border-radius:10px;padding:12px}
+.out .big{font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}
+.out .big.ok{color:var(--ok)} .out .big.bad{color:var(--warn)}
+.out .note{margin:4px 0 0}
+canvas{width:100%;max-width:320px;display:block;margin:10px auto 0}
+.verdict{margin-top:6px;font-size:14px;font-weight:600}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--warn)}
+
+/* 镜头焦段行 */
+.fl{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:.5px solid var(--line)}
+.fl:last-child{border-bottom:0}
+.fl:active{background:var(--s2)}
+.fl .f{width:76px;flex:none;font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.fl .m{flex:1;min-width:0;font-size:12.5px;color:var(--fg);line-height:1.5}
+/* 画幅标签 */
+.fmt{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.fmt.f4433{background:rgba(255,214,10,.16);color:#ffd60a}
+.fmt.fff{background:rgba(10,132,255,.18);color:#6fb6ff}
+.fmt.fs35{background:rgba(48,209,88,.16);color:#7bf59a}
+.fmt.fsm{background:var(--s2);color:var(--dim)}
+
+
+/* ---------- 层级导航 ---------- */
+.bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 16px 10px}
+.bcard{position:relative;background:var(--s1);border-radius:13px;padding:12px 12px 11px 15px;
+  overflow:hidden;text-align:left;min-height:86px;display:flex;flex-direction:column}
+.bcard:active{background:var(--s2)}
+.bcard .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0}
+.bcard .bn{font-size:14.5px;font-weight:600;line-height:1.22;word-break:break-word}
+.bcard .bs{margin-top:auto;font-size:11.5px;color:var(--dim);padding-top:9px;font-variant-numeric:tabular-nums}
+.wchips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 10px}
+.wchips button{font-size:13px;padding:6px 11px;border-radius:16px;background:var(--s1);color:var(--dim)}
+.wchips button.on{background:var(--fg);color:#000;font-weight:600}
+.selbar{margin:0 16px 10px}
+.selbar select{font-size:15px}
+.crumb{display:flex;gap:6px;align-items:baseline;padding:2px 16px 8px;font-size:12px;color:var(--dim)}
+.crumb b{color:var(--fg);font-weight:600;font-size:12px}
+
+/* ---------- 底部标签栏 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(10,10,10,.88);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);
+  padding-bottom:var(--safe-b)}
+.tabbar .in{max-width:560px;margin:0 auto;display:flex;width:100%}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;
+  color:var(--dim2);font-size:10px;letter-spacing:.2px}
+.tabbar button.on{color:var(--fg)}
+.tabbar svg{width:23px;height:23px;display:block}
+footer{padding:26px 16px calc(90px + var(--safe-b));text-align:center;color:var(--dim2);font-size:10.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top" id="top">
+    <button class="back" onclick="back()"><span style="font-size:19px;line-height:1">‹</span> 返回</button>
+    <div class="ttl" id="ttl">器材库</div>
+    <div class="rt">
+      <button id="favBtn" onclick="toggleFavCur()" title="收藏" style="display:none">
+        <svg class="ico" id="favIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <main id="view"></main>
+
+  <footer>
+    数据：ProProduction（镜头 / 画幅门）· OpenSpecs.Video（机身）· 均 CC BY 4.0<br>
+    离线单文件 · 参数以厂商规格书为准，拍摄前复核
+  </footer>
+
+  <div class="tabbar"><div class="in">
+    <button id="tb-cam" class="on" onclick="go('cam')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="6.5" width="12" height="11" rx="2.5"/><path d="M14.5 10.5l6-3v9l-6-3z"/></svg>机身</button>
+    <button id="tb-lens" onclick="go('lens')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>镜头</button>
+    <button id="tb-tool" onclick="go('tool')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>计算</button>
+    <button id="tb-fav" onclick="go('fav')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8z"/></svg>收藏</button>
+  </div></div>
+</div>
+
+<script id="DATA" type="application/json">/*__DATA__*/</script>
+<script>
+const D = JSON.parse(document.getElementById('DATA').textContent);
+const $ = s => document.querySelector(s);
+const S = {tab:'cam', brand:null, q:'', cur:null, modeLimit:20};
+const nfmt = (v,d=2) => (v==null||v==='') ? '—' : (Math.round(v*10**d)/10**d).toLocaleString('en-US',{maximumFractionDigits:d});
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const diag = (w,h) => Math.sqrt(w*w+h*h);
+const TYPE = {digital_cinema:'CINE', mirrorless:'MIRROR', mirrorless_hybrid:'HYBRID', broadcast:'TV',
+  compact:'COMPACT', action:'ACTION', immersive_stereoscopic:'VR', digital_cinema_ptz:'PTZ'};
+
+/* ---------- 画幅判定（全门对角线，变形镜按 2.39 门） ---------- */
+const FMT_ORDER = ['S16·M4/3','S35','全画幅','4433'];
+const FMT_TH = {sph:[31.0,43.2,54.9], ana:[26.9,39.0,47.6]};
+function fmtOf(ic, ana){
+  if (!ic) return null;
+  const t = ana ? FMT_TH.ana : FMT_TH.sph;
+  if (ic >= t[2]) return '4433';
+  if (ic >= t[1]) return '全画幅';
+  if (ic >= t[0]) return 'S35';
+  return 'S16·M4/3';
+}
+const fmtCls = t => t==='4433'?'f4433':t==='全画幅'?'fff':t==='S35'?'fs35':'fsm';
+function lensFmt(l){
+  const set = [...new Set((l.focals||[]).map(f=>fmtOf((l.sp[f]||{}).image_circle_mm, l.anamorphic)).filter(Boolean))];
+  if (!set.length) return {label:'—', cls:'fsm'};
+  set.sort((a,b)=>FMT_ORDER.indexOf(a)-FMT_ORDER.indexOf(b));
+  const label = set.length===1 ? set[0] : (set.length===2 ? set[0]+'→'+set[1] : set[0]+'→'+set[set.length-1]);
+  return {label, cls:fmtCls(set[set.length-1])};
+}
+const fmtTag = (t,c) => `<span class="fmt ${c}">${esc(t)}</span>`;
+
+/* ---------- 品牌配色 ---------- */
+const BRAND_C = {'ARRI':'#00b85c','RED':'#e01b2b','Sony':'#0a84ff','Canon':'#c8102e','Panasonic':'#0b52a0',
+ 'Fujifilm':'#e60012','Nikon':'#ffd400','Leica':'#9b1b30','Blackmagic Design':'#f5a623','Z CAM':'#00a3a3',
+ 'DJI':'#3b3b3b','Kinefinity':'#6b4bff','Panavision':'#c9a227','AATON':'#5a6470','Beaumont':'#5a6470',
+ 'IMAX':'#1f6feb','Sigma':'#6f6f6f'};
+function bannerStyle(hex){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  const lum=(0.299*r+0.587*g+0.114*b)/255;
+  return `background:${hex};color:${lum>0.62?'#111':'#fff'}`;
+}
+
+/* ---------- 收藏 ---------- */
+const FAV_KEY='ck_fav_v2';
+let FAV = (()=>{ try{ return JSON.parse(localStorage.getItem(FAV_KEY))||{cam:[],lens:[]}; }catch(e){ return {cam:[],lens:[]}; } })();
+const saveFav = () => { try{ localStorage.setItem(FAV_KEY, JSON.stringify(FAV)); }catch(e){} };
+const isFav = (kind,id) => FAV[kind].includes(id);
+const curId = (kind,i) => kind==='cam' ? D.cameras[i].id : D.lenses[i].make+' '+D.lenses[i].series;
+function toggleFav(kind,id){
+  const a = FAV[kind], k = a.indexOf(id);
+  if (k<0) a.push(id); else a.splice(k,1);
+  saveFav(); render(); paintFavBtn();
+}
+function toggleFavCur(){ if (S.cur) toggleFav(S.cur.kind, curId(S.cur.kind, S.cur.i)); }
+function paintFavBtn(){
+  const btn=document.getElementById('favBtn'), ico=document.getElementById('favIco');
+  const on = S.cur && isFav(S.cur.kind, curId(S.cur.kind, S.cur.i));
+  btn.style.display = (S.cur && S.cur.kind!=='cmp') ? 'block':'none';
+  ico.setAttribute('fill', on?'currentColor':'none');
+}
+
+/* ---------- 索引 ---------- */
+const yearOf = c => (typeof c.year==='number' && c.year>0) ? c.year : null;
+/* 品牌按旗下最新机型年份排序，品牌内按机型年份倒序（缺年份沉底） */
+const BRAND_NEW = {};
+D.cameras.forEach(c=>{ const y=yearOf(c); if (y && (!BRAND_NEW[c.brand] || y>BRAND_NEW[c.brand])) BRAND_NEW[c.brand]=y; });
+const CAM_SORTED = D.cameras.map((c,i)=>({c,i})).sort((a,b)=>{
+  const ba=BRAND_NEW[a.c.brand]||0, bb=BRAND_NEW[b.c.brand]||0;
+  if (ba!==bb) return bb-ba;
+  if (a.c.brand!==b.c.brand) return a.c.brand.localeCompare(b.c.brand);
+  const ya=yearOf(a.c), yb=yearOf(b.c);
+  if (ya!==yb){ if (ya===null) return 1; if (yb===null) return -1; return yb-ya; }
+  return a.c.model.localeCompare(b.c.model);
+});
+const CAM_BRANDS = [...new Set(D.cameras.map(c=>c.brand))].sort((a,b)=> (BRAND_NEW[b]||0)-(BRAND_NEW[a]||0) || a.localeCompare(b));
+const LENS_MAKES = [...new Set(D.lenses.map(l=>l.make))].sort();
+
+/* ---------- 导航 ---------- */
+function go(tab){
+  S.tab=tab; S.brand=null; S.line=null; S.q=''; S.cur=null;
+  ['cam','lens','tool','fav'].forEach(k=>{
+    const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on', k===tab);
+  });
+  paintFavBtn(); render(); window.scrollTo(0,0);
+}
+function back(){
+  if (S.cur) S.cur=null;
+  else if (S.line) S.line=null;
+  else if (S.brand) S.brand=null;
+  else return;
+  paintFavBtn(); render(); window.scrollTo(0,0);
+}
+function canBack(){ return !!(S.cur || S.brand || S.line); }
+function topbar(title, isBack){
+  document.getElementById('ttl').textContent = title;
+  document.getElementById('top').classList.toggle('has-back', !!isBack || canBack());
+}
+function openCam(i){ S.cur={kind:'cam', i}; S.tab='cam'; cycleTab('cam'); paintFavBtn(); render(); window.scrollTo(0,0); }
+function openLens(i){ S.cur={kind:'lens', i}; S.tab='lens'; cycleTab('lens'); paintFavBtn(); render(); window.scrollTo(0,0); }
+function cycleTab(t){ ['cam','lens','tool','fav'].forEach(k=>{const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on',k===t);}); }
+
+/* ---------- 渲染入口 ---------- */
+function render(){
+  if (S.cur){
+    if (S.cur.kind==='cam') return viewCam(S.cur.i);
+    if (S.cur.kind==='lens') return viewLens(S.cur.i);
+  }
+  if (S.tab==='tool'){ topbar('计算'); return renderTools(); }
+  if (S.tab==='fav'){ topbar('收藏'); return renderFav(); }
+  if (S.tab==='cam'){ topbar('机身'); return renderCamList(); }
+  topbar('镜头'); return renderLensList();
+}
+
+/* ---------- 机身列表：品牌（大类）→ 系列（小类）→ 型号 ---------- */
+const qOf = v => (v||'').toLowerCase();
+function cmpRows(rows){
+  return rows.map(({c,i})=>{
+    const t = TYPE[c.type]||'—';
+    const col = BRAND_C[c.brand]||'#2c2c2e';
+    return `<div class="row" onclick="openCam(${i})">
+      <div class="lead" style="background:${col};color:${bannerStyle(col).indexOf('#111')>0?'#111':'#fff'}">${t}</div>
+      <div class="mid">
+        <div class="n">${esc(c.model)}</div>
+        <div class="s">${[c.sensor.w?nfmt(c.sensor.w,2)+'×'+nfmt(c.sensor.h,2):null, c.sensor.f, c.maxFps?c.maxFps+'fps':null, c.year||null].filter(Boolean).map(esc).join(' · ')||'—'}</div>
+      </div>
+      <div class="chev">›</div>
+    </div>`;
+  }).join('');
+}
+function lineStats(brand){
+  const m={};
+  D.cameras.forEach(c=>{ if (c.brand!==brand) return;
+    const ln = c.line||'其他';
+    const o = m[ln] || (m[ln]={n:0,newest:null});
+    o.n++; const y=yearOf(c); if (y && (!o.newest || y>o.newest)) o.newest=y; });
+  return Object.entries(m).map(([line,v])=>({line, ...v}))
+    .sort((a,b)=> (b.newest||0)-(a.newest||0) || b.n-a.n || a.line.localeCompare(b.line));
+}
+function pickBrand(b){ S.brand=b; S.line=null; S.q=''; render(); window.scrollTo(0,0); }
+function pickLine(l){ S.line=l||null; render(); window.scrollTo(0,0); }
+function onSearch(v){
+  S.q = v.trim();
+  const pos = document.getElementById('q') ? document.getElementById('q').selectionStart : 0;
+  render();
+  const n = document.getElementById('q');
+  if (n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} }
+}
+function srchHead(ph){
+  return `<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="q" type="search" placeholder="${ph}" value="${esc(S.q)}" autocomplete="off" oninput="onSearch(this.value)"></div>`;
+}
+
+function renderCamList(){
+  const q = qOf(S.q);
+  /* --- 搜索：全局平铺 --- */
+  if (q){
+    const rows = CAM_SORTED.filter(({c}) => (!S.brand || c.brand===S.brand) && (c.brand+' '+c.model+' '+(c.line||'')+' '+(c.sensor.f||'')).toLowerCase().includes(q));
+    let body='', last=null, g=[];
+    const flush=()=>{ if (g.length){ body += `<div class="gsec"><div class="grp"><b>${esc(last)}</b></div>${cmpRows(g)}</div>`; g=[]; } };
+    rows.forEach(r=>{ if (r.c.brand!==last){ flush(); last=r.c.brand; } g.push(r); });
+    flush();
+    if (!rows.length) body='<div class="empty">没找到</div>';
+    $('#view').innerHTML = `<div class="lg">${S.brand?esc(S.brand)+' · ':''}搜索 <small>${esc(S.q)}</small></div>` + srchHead('搜索型号 / 传感器 / 系列') + body;
+    return;
+  }
+  /* --- 第一层：品牌大类 --- */
+  if (!S.brand){
+    const stats = {};
+    D.cameras.forEach(c=>{ const o = stats[c.brand] || (stats[c.brand]={n:0,sub:{}});
+      o.n++; const ln=c.line||'其他'; o.sub[ln]=(o.sub[ln]||0)+1; });
+    const cards = CAM_BRANDS.map(b=>{
+      const st = stats[b], col = BRAND_C[b]||'#2c2c2e', y = BRAND_NEW[b];
+      return `<button class="bcard" onclick="pickBrand('${esc(b).replace(/'/g,"\\'")}')">
+        <div class="bar" style="background:${col}"></div>
+        <div class="bn">${esc(b)}</div>
+        <div class="bs">${st.n} 台 · ${Object.keys(st.sub).length} 系列${y?' · '+y:''}</div>
+      </button>`;
+    }).join('');
+    $('#view').innerHTML = `<div class="lg">机身 <small>${D.cameras.length} 台 · ${CAM_BRANDS.length} 品牌</small></div>`
+      + srchHead('搜索型号 / 传感器') + `<div class="bgrid">${cards}</div>`;
+    return;
+  }
+  /* --- 第二层：品牌内的系列 + 型号 --- */
+  const lines = lineStats(S.brand);
+  const total = lines.reduce((a,b)=>a+b.n,0);
+  const rows = CAM_SORTED.filter(({c})=> c.brand===S.brand && (!S.line || (c.line||'其他')===S.line));
+  let picker;
+  if (lines.length > 5){
+    picker = `<div class="selbar"><select onchange="pickLine(this.value)">
+      <option value="">全部系列 · ${total} 台</option>
+      ${lines.map(l=>`<option value="${esc(l.line)}" ${S.line===l.line?'selected':''}>${esc(l.line)} · ${l.n} 台${l.newest?' · '+l.newest:''}</option>`).join('')}
+    </select></div>`;
+  } else {
+    picker = `<div class="wchips"><button class="${S.line?'':'on'}" onclick="pickLine(null)">全部 ${total}</button>
+      ${lines.map(l=>`<button class="${S.line===l.line?'on':''}" onclick="pickLine('${esc(l.line).replace(/'/g,"\\'")}')">${esc(l.line)} ${l.n}</button>`).join('')}</div>`;
+  }
+  /* 未选具体系列时，按系列分组显示，小类有明确分隔 */
+  let body='';
+  if (!S.line && lines.length>1){
+    body = lines.map(l=>{
+      const sub = rows.filter(r=>(r.c.line||'其他')===l.line);
+      if (!sub.length) return '';
+      return `<div class="gsec"><div class="grp"><b>${esc(l.line)}</b> · ${sub.length}</div>${cmpRows(sub)}</div>`;
+    }).join('');
+  } else {
+    body = rows.length ? cmpRows(rows) : '<div class="empty">没找到</div>';
+  }
+  if (!rows.length) body = '<div class="empty">没找到</div>';
+  $('#view').innerHTML = `<div class="lg">${esc(S.brand)} <small>${total} 台 · ${lines.length} 系列</small></div>`
+    + srchHead('在本品牌内搜索')
+    + picker + body;
+  topbar(S.brand, true);
+}
+
+/* ---------- 镜头列表：厂牌（大类）→ 系列 ---------- */
+function lensRows(rows){
+  return rows.map(({l,i})=>{
+    const f = lensFmt(l);
+    return `<div class="row" onclick="openLens(${i})">
+      <div class="lead">${l.focals.length}</div>
+      <div class="mid">
+        <div class="n">${esc(l.series)}</div>
+        <div class="s">${esc(l.mounts.join('/')||'—')}${l.anamorphic?' · '+(l.squeeze||'')+'× 变形':''}</div>
+      </div>
+      ${fmtTag(f.label,f.cls)}<div class="chev">›</div>
+    </div>`;
+  }).join('');
+}
+function renderLensList(){
+  const q = qOf(S.q);
+  if (q){
+    const rows = D.lenses.map((l,i)=>({l,i})).filter(({l}) => (!S.brand || l.make===S.brand) &&
+      (l.make+' '+l.series+' '+l.mounts.join(' ')+' '+l.tags.join(' ')).toLowerCase().includes(q));
+    let body='', last=null, g=[];
+    const flush=()=>{ if (g.length){ body += `<div class="gsec"><div class="grp"><b>${esc(last)}</b></div>${lensRows(g)}</div>`; g=[]; } };
+    rows.forEach(r=>{ if (r.l.make!==last){ flush(); last=r.l.make; } g.push(r); });
+    flush();
+    if (!rows.length) body='<div class="empty">没找到</div>';
+    $('#view').innerHTML = `<div class="lg">${S.brand?esc(S.brand)+' · ':''}搜索 <small>${esc(S.q)}</small></div>`
+      + srchHead('搜索系列 / 卡口') + body;
+    return;
+  }
+  if (!S.brand){
+    const agg = {};
+    D.lenses.forEach(l=>{ const o = agg[l.make] || (agg[l.make]={n:0,f:0}); o.n++; o.f += l.focals.length; });
+    const cards = LENS_MAKES.map(m=>`<button class="bcard" onclick="pickBrand('${esc(m).replace(/'/g,"\\'")}')">
+        <div class="bar" style="background:#3a3a3c"></div>
+        <div class="bn">${esc(m)}</div>
+        <div class="bs">${agg[m].n} 系列 · ${agg[m].f} 焦段</div>
+      </button>`).join('');
+    $('#view').innerHTML = `<div class="lg">镜头 <small>${D.lenses.length} 系列 · ${D.meta.lensFocals} 焦段 · ${LENS_MAKES.length} 厂牌</small></div>`
+      + srchHead('搜索系列 / 卡口') + `<div class="bgrid">${cards}</div>`;
+    return;
+  }
+  const rows = D.lenses.map((l,i)=>({l,i})).filter(({l})=> l.make===S.brand);
+  $('#view').innerHTML = `<div class="lg">${esc(S.brand)} <small>${rows.length} 系列</small></div>`
+    + srchHead('在本厂牌内搜索') + (rows.length ? lensRows(rows) : '<div class="empty">没找到</div>');
+  topbar(S.brand, true);
+}
+
+/* ---------- 机身详情 ---------- */
+function viewCam(i){
+  const c = D.cameras[i], gates=c.gates||[], modes=c.modes||[];
+  S.cur = {kind:'cam', i}; paintFavBtn();
+  topbar(c.model, true);
+  const gatesSorted = gates.slice().sort((a,b)=> diag(b.w,b.h)-diag(a.w,a.h));
+  const maxG = gatesSorted[0];
+  const mbAll = modes.map(m=>Array.isArray(m.mbps)?Math.max(...m.mbps.filter(n=>typeof n==='number')):m.mbps).filter(v=>typeof v==='number');
+  const fpsAll = modes.map(m=>m.fps).filter(v=>typeof v==='number');
+  const hi = Math.max(c.maxFps||0, ...fpsAll, 0);
+  $('#view').innerHTML = `
+    <div class="banner" style="${bannerStyle(BRAND_C[c.brand]||'#2c2c2e')}">
+      <div class="brand">${esc(c.brand)}</div>
+      <div class="name">${esc(c.model)}</div>
+      <div class="sub">${[c.line, c.year, TYPE[c.type]].filter(Boolean).map(esc).join(' · ')||'—'}</div>
+      <div class="acts">
+        <button onclick="openCompare(${i})" title="对比"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M9 4l-4 3 4 3"/><path d="M20 17h-9M15 14l4 3-4 3"/></svg></button>
+        <button onclick="toggleFavCur()" title="收藏"><svg viewBox="0 0 24 24" fill="${isFav('cam',c.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8z"/></svg></button>
+      </div>
+    </div>
+    <div class="hl">
+      ${c.sensor.f?`<span>${esc(c.sensor.f)}</span>`:''}
+      ${maxG?`<span>${esc(maxG.res||'—')}</span>`:''}
+      ${hi?`<span>${nfmt(hi,0)} fps</span>`:''}
+      ${c.year?`<span>${c.year}</span>`:''}
+      ${c.netflix?`<span style="background:rgba(48,209,88,.2);color:#7bf59a">Netflix</span>`:''}
+    </div>
+
+    <h2 class="sec">核心</h2>
+    <div class="pills">
+      <div class="pill"><em>传感器</em>${c.sensor.w?nfmt(c.sensor.w,2)+'×'+nfmt(c.sensor.h,2):'—'}</div>
+      <div class="pill"><em>对角线</em>${c.sensor.diag?nfmt(c.sensor.diag,2)+' mm':'—'}</div>
+      <div class="pill"><em>画幅门</em>${gates.length||'—'}</div>
+      <div class="pill"><em>记录模式</em>${modes.length||'—'}</div>
+      ${mbAll.length?`<div class="pill"><em>码率峰值</em>${nfmt(Math.max(...mbAll),0)} Mb/s</div>`:''}
+    </div>
+
+    ${gates.length?`<h2 class="sec">画幅门</h2>
+    <div class="box"><table>
+      <tr><th>格式</th><th>门</th><th class="n">宽×高</th><th class="n">Ø</th></tr>
+      ${gatesSorted.map(g=>`<tr><td>${esc(g.res)}</td><td style="color:var(--dim);font-size:12.5px">${esc(g.name)}</td>
+        <td class="n">${nfmt(g.w,2)}×${nfmt(g.h,2)}</td><td class="n">${nfmt(diag(g.w,g.h),1)}</td></tr>`).join('')}
+    </table></div>`:''}
+
+    ${modes.length?`<h2 class="sec">记录模式 (${modes.length})</h2>
+    <div class="box"><table>
+      <tr><th>模式</th><th>编码</th><th class="n">fps</th><th class="n">Mb/s</th></tr>
+      ${modes.slice(0,S.modeLimit).map(m=>`<tr>
+        <td>${esc(m.mode)}</td>
+        <td style="color:var(--dim);font-size:12px">${esc([m.codec, m.bit?m.bit+'bit':null, m.chroma].filter(Boolean).join(' '))||'—'}</td>
+        <td class="n">${m.fps?nfmt(m.fps,2):'—'}</td>
+        <td class="n">${m.mbps?(Array.isArray(m.mbps)?m.mbps.join('–'):m.mbps):'—'}</td></tr>`).join('')}
+    </table></div>
+    ${modes.length>S.modeLimit?`<button class="more" onclick="S.modeLimit=${modes.length};render()">显示全部 ${modes.length} 个模式</button>`:''}`:''}
+
+    <h2 class="sec">工具</h2>
+    <div class="pills">
+      <button class="pill" onclick="quickStorage(${i})">算存储</button>
+      <button class="pill" onclick="openCompare(${i})">对比机型</button>
+      <button class="pill" onclick="go('lens')">能用的镜头</button>
+    </div>
+  `;
+}
+
+/* ---------- 对比 ---------- */
+function openCompare(i){
+  const a = D.cameras[i];
+  const others = CAM_SORTED.filter(o=>o.i!==i);
+  S.cur = {kind:'cmp', i};
+  topbar('对比', true);
+  $('#view').innerHTML = `
+    <div class="lg" style="font-size:24px">对比</div>
+    <div class="card" style="margin:0 16px 12px">
+      <div class="field"><label>A</label><div style="font-size:15px">${esc(a.brand)} ${esc(a.model)}</div></div>
+      <div class="field" style="margin-bottom:0"><label>B</label>
+        <select id="cmpB" onchange="renderCmp(${i}, +this.value)">
+          ${others.map(o=>`<option value="${o.i}">${esc(o.c.brand)} ${esc(o.c.model)}${o.c.year?' ('+o.c.year+')':''}</option>`).join('')}
+        </select></div>
+    </div>
+    <div id="cmpOut"></div>`;
+  renderCmp(i, others.length? others[0].i : i);
+}
+function renderCmp(ai, bi){
+  const A=D.cameras[ai], B=D.cameras[bi];
+  const biggest = c => (c.gates||[]).slice().sort((x,y)=>diag(y.w,y.h)-diag(x.w,x.h))[0];
+  const rows = [
+    ['品牌', A.brand, B.brand],
+    ['年份', A.year||'—', B.year||'—'],
+    ['类型', TYPE[A.type]||'—', TYPE[B.type]||'—'],
+    ['传感器', A.sensor.w?nfmt(A.sensor.w,2)+'×'+nfmt(A.sensor.h,2):'—', B.sensor.w?nfmt(B.sensor.w,2)+'×'+nfmt(B.sensor.h,2):'—'],
+    ['对角线', A.sensor.diag?nfmt(A.sensor.diag,1)+' mm':'—', B.sensor.diag?nfmt(B.sensor.diag,1)+' mm':'—'],
+    ['最高帧率', A.maxFps?A.maxFps+' fps':'—', B.maxFps?B.maxFps+' fps':'—'],
+    ['最大门', biggest(A)?biggest(A).res:'—', biggest(B)?biggest(B).res:'—'],
+    ['画幅门数', (A.gates||[]).length||'—', (B.gates||[]).length||'—'],
+    ['记录模式', (A.modes||[]).length||'—', (B.modes||[]).length||'—'],
+    ['Netflix', A.netflix?'✓':'—', B.netflix?'✓':'—'],
+  ];
+  document.getElementById('cmpOut').innerHTML = `<div class="box"><table>
+    <tr><th>参数</th><th class="n">${esc(A.model)}</th><th class="n">${esc(B.model)}</th></tr>
+    ${rows.map(([k,x,y])=>`<tr><td style="color:var(--dim)">${esc(k)}</td><td class="n">${esc(x)}</td><td class="n">${esc(y)}</td></tr>`).join('')}
+  </table></div>`;
+}
+
+/* ---------- 镜头详情 ---------- */
+function viewLens(i){
+  const l = D.lenses[i];
+  S.cur = {kind:'lens', i}; paintFavBtn();
+  topbar(l.series, true);
+  const f = lensFmt(l);
+  const bg = f.label.indexOf('4433')>=0 ? '#7a5a12' : f.label.indexOf('全画幅')>=0 ? '#0b3f7a' : f.label.indexOf('S35')>=0 ? '#14532d' : '#3a3a3c';
+  const gi = l.anamorphic
+    ? Math.max(0, D.gates.findIndex(g=>g.name.indexOf('Super 35 (2.39')===0))
+    : Math.max(0, D.gates.findIndex(g=>g.name.indexOf('Super 35 (4-perf')===0));
+  const si = Math.max(0, D.gates.findIndex(g=>g.name.indexOf('Super 35 (4-perf')===0));
+  const ics = l.focals.map(x=>(l.sp[x]||{}).image_circle_mm).filter(Boolean);
+  const ws = l.focals.map(x=>(l.sp[x]||{}).weight_kg).filter(Boolean);
+  const cf = l.focals.map(x=>(l.sp[x]||{}).close_focus_m).filter(Boolean);
+  $('#view').innerHTML = `
+    <div class="banner" style="background:${bg}">
+      <div class="brand">${esc(l.make)}</div>
+      <div class="name">${esc(l.series)}</div>
+      <div class="sub">${esc(l.mounts.join(' / ')||'—')}${l.anamorphic?' · '+(l.squeeze?l.squeeze+'×':'')+' 变形':''}</div>
+      <div class="acts"><button onclick="toggleFavCur()"><svg viewBox="0 0 24 24" fill="${isFav('lens', curId('lens',i))?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8z"/></svg></button></div>
+    </div>
+    <div class="hl">
+      ${fmtTag(f.label,f.cls)}
+      <span>${l.focals.length} 焦段</span>
+      ${l.anamorphic?`<span>${l.squeeze||'?'}× 压缩</span>`:''}
+      ${l.tags.filter(t=>/^(19|20)\d0s$/.test(t)).map(t=>`<span>${esc(t)}</span>`).join('')}
+    </div>
+
+    <h2 class="sec">核心</h2>
+    <div class="pills">
+      <div class="pill"><em>覆盖</em>${esc(f.label)}</div>
+      <div class="pill"><em>像场 Ø</em>${ics.length? (Math.min(...ics)===Math.max(...ics)? nfmt(ics[0],1) : nfmt(Math.min(...ics),1)+'–'+nfmt(Math.max(...ics),1)) : '—'}</div>
+      <div class="pill"><em>最近对焦</em>${cf.length? nfmt(Math.min(...cf),2)+' m':'—'}</div>
+      <div class="pill"><em>重量</em>${ws.length? (Math.min(...ws)===Math.max(...ws)? nfmt(ws[0],2) : nfmt(Math.min(...ws),2)+'–'+nfmt(Math.max(...ws),2))+' kg':'—'}</div>
+    </div>
+
+    <h2 class="sec">焦段 (${l.focals.length})</h2>
+    <div class="box">
+      ${l.focals.map(x=>{
+        const s = l.sp[x]||{}, fm = fmtOf(s.image_circle_mm, l.anamorphic);
+        const t = s.t ? s.t.filter(v=>v!=null).join('–') : (Array.isArray(l.ap[x])? l.ap[x][0]+'–'+l.ap[x][1] : l.ap[x]);
+        return `<div class="fl" onclick="jumpFocal('${esc(x)}')">
+          <div class="f">${esc(x)}</div>
+          <div class="m">T${t??'—'} · ${s.close_focus_m?nfmt(s.close_focus_m,2)+'m':'—'} · ${s.weight_kg?nfmt(s.weight_kg,2)+'kg':'—'}
+            <br><span style="color:var(--dim2)">前径 ${s.front_mm?nfmt(s.front_mm,0):'—'} · Ø ${s.image_circle_mm?nfmt(s.image_circle_mm,1):'—'}</span></div>
+          ${fm?fmtTag(fm,fmtCls(fm)):'<span class="fmt fsm">—</span>'}
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="note">格式按像场 Ø 判定（全门对角线，容差 0.1 mm）：Ø≥55 → 4433 · ≥43.2 → 全画幅 · ≥31.0 → S35；变形镜按 2.39 门判。Ø≥60 多为 65mm 画幅镜头。</div>
+
+    <h2 class="sec">像场覆盖</h2>
+    <div class="card">
+      <div class="field"><label>画幅门</label>
+        <select id="gateSel" onchange="drawCoverage()">
+          ${D.gates.map((g,k)=>`<option value="${k}" ${k===gi?'selected':''}>${esc(g.name)} — ${nfmt(g.w,2)}×${nfmt(g.h,2)}</option>`).join('')}
+        </select></div>
+      <div class="field"><label>焦段</label>
+        <select id="focalSel" onchange="drawCoverage()">${l.focals.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
+      <div id="covOut"></div>
+      <canvas id="covCanvas" width="640" height="640"></canvas>
+    </div>
+
+    ${l.anamorphic?`<h2 class="sec">解压预览</h2>
+    <div class="card">
+      <div class="grid2">
+        <div class="field"><label>压缩比</label>
+          <select id="sqSel" onchange="drawSqueeze()">${[1.25,1.3,1.33,1.5,1.6,1.8,2].map(s=>`<option value="${s}" ${s==l.squeeze?'selected':''}>${s}×</option>`).join('')}</select></div>
+        <div class="field"><label>记录门</label>
+          <select id="sqGate" onchange="drawSqueeze()">
+            ${D.gates.map((g,k)=>`<option value="${k}" ${k===si?'selected':''}>${esc(g.name.split(' (')[0])} ${nfmt(g.w,1)}×${nfmt(g.h,1)}</option>`).join('')}
+          </select></div>
+      </div>
+      <div class="out"><div class="big" id="sqOut">—</div><div class="note" id="sqNote"></div></div>
+      <canvas id="sqCanvas" width="680" height="420"></canvas>
+    </div>`:''}
+
+    <h2 class="sec">工具</h2>
+    <div class="pills">
+      <button class="pill" onclick="go('tool')">镜头 × 机身</button>
+      <button class="pill" onclick="go('cam')">找机身</button>
+    </div>
+  `;
+  drawCoverage();
+  if (l.anamorphic) drawSqueeze();
+}
+function jumpFocal(f){
+  const sel=document.getElementById('focalSel'); if(!sel) return;
+  sel.value=f; drawCoverage();
+  document.getElementById('covOut').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ---------- 覆盖图 ---------- */
+function drawCoverage(){
+  const cv = document.getElementById('covCanvas'), lensI = (S.cur && S.cur.kind==='lens') ? S.cur.i : null;
+  if (!cv || lensI===null) return;
+  const l = D.lenses[lensI];
+  const g = D.gates[+document.getElementById('gateSel').value];
+  const f = document.getElementById('focalSel').value;
+  const ic = (l.sp[f]||{}).image_circle_mm;
+  const need = diag(g.w,g.h);
+  const out = document.getElementById('covOut');
+  if (ic){
+    const ratio = ic/need;
+    out.innerHTML = `<div class="out"><div class="big ${ratio>=1?'ok':'bad'}">Ø ${nfmt(ic,1)} mm</div>
+      <div class="note">${esc(g.name)} 需要 ${nfmt(need,1)} mm · 余量 ${nfmt((ratio-1)*100,1)}%</div>
+      <div class="verdict ${ratio>=1?'ok':'no'}">${ratio>=1?'覆盖（四角有光）':'不覆盖（四角失光）'}</div></div>`;
+  } else {
+    out.innerHTML = `<div class="out"><div class="note">该焦段没有像场数据</div></div>`;
+  }
+  const ctx = cv.getContext('2d'), W=cv.width, H=cv.height, cx=W/2, cy=H/2;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,W,H);
+  const maxR = Math.min(W,H)/2 - 16;
+  const sc = maxR / (Math.max(need, ic||0)*1.15/2);
+  const rw=g.w*sc, rh=g.h*sc;
+  ctx.fillStyle='rgba(255,214,10,.12)'; ctx.strokeStyle='#ffd60a'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.rect(cx-rw/2, cy-rh/2, rw, rh); ctx.fill(); ctx.stroke();
+  if (ic){
+    const rr = ic*sc/2;
+    ctx.beginPath(); ctx.arc(cx,cy,rr,0,Math.PI*2);
+    ctx.strokeStyle = ic>=need?'#30d158':'#ff453a'; ctx.lineWidth=3; ctx.stroke();
+    ctx.fillStyle = ic>=need?'rgba(48,209,88,.10)':'rgba(255,69,58,.10)'; ctx.fill();
+  }
+  ctx.fillStyle='#8e8e93'; ctx.font='22px -apple-system,sans-serif';
+  ctx.fillText(`${g.name}  ${nfmt(g.w,1)}×${nfmt(g.h,1)}`, 14, 30);
+  if (ic){ ctx.fillStyle = ic>=need?'#30d158':'#ff453a'; ctx.fillText(`像场 Ø${nfmt(ic,1)}`, 14, H-16); }
+}
+function drawSqueeze(){
+  const cv = document.getElementById('sqCanvas'); if(!cv) return;
+  const sq = +document.getElementById('sqSel').value, g = D.gates[+document.getElementById('sqGate').value];
+  const A = (g.w*sq)/g.h;
+  document.getElementById('sqOut').textContent = `${nfmt(A,2)} : 1`;
+  const ctx = cv.getContext('2d'), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#0a0a0a'; ctx.fillRect(0,0,W,H);
+  const sc = Math.min((W-60)/(g.w*sq), (H-70)/g.h);
+  const w2 = g.w*sq*sc, h2 = g.h*sc, x=(W-w2)/2, y=(H-h2)/2+10;
+  ctx.strokeStyle='#30d158'; ctx.lineWidth=3; ctx.strokeRect(x,y,w2,h2);
+  const rw = g.w*sc;
+  ctx.setLineDash([8,6]); ctx.strokeStyle='#ffd60a'; ctx.lineWidth=2;
+  ctx.strokeRect((W-rw)/2, y, rw, h2); ctx.setLineDash([]);
+  ctx.fillStyle='#8e8e93'; ctx.font='20px -apple-system,sans-serif';
+  ctx.fillText(`记录 ${nfmt(g.w,1)}×${nfmt(g.h,1)}`, 12, 26);
+  ctx.fillStyle='#30d158'; ctx.fillText(`${sq}× 解压 ${nfmt(A,2)}:1`, 12, H-12);
+  const needW = 2.39 * g.h / sq;
+  const fit = needW <= g.w + 0.01;
+  document.getElementById('sqNote').innerHTML = `解压后比例 = 门宽 × 压缩比 ÷ 门高（绿框解压后，黄虚线记录门）<br>
+    拍 2.39:1 需要门宽 ≤ ${nfmt(needW,1)} mm · 当前 ${nfmt(g.w,1)} mm <b style="color:${fit?'var(--ok)':'var(--warn)'}">${fit?'够':'不够'}</b>`;
+}
+
+/* ---------- 收藏页 ---------- */
+function renderFav(){
+  const cams = FAV.cam.map(id=>D.cameras.findIndex(c=>c.id===id)).filter(i=>i>=0);
+  const lens = FAV.lens.map(id=>D.lenses.findIndex(l=>(l.make+' '+l.series)===id)).filter(i=>i>=0);
+  if (!cams.length && !lens.length){
+    $('#view').innerHTML = `<div class="lg">收藏</div><div class="empty">还没有收藏<br><span style="font-size:12px">在详情页点右上角 ☆</span></div>`;
+    return;
+  }
+  $('#view').innerHTML = `<div class="lg">收藏 <small>${cams.length+lens.length} 项</small></div>` +
+    (cams.length?`<div class="grp"><b>机身</b> · ${cams.length}</div>` + cams.map(i=>{
+      const c=D.cameras[i];
+      return `<div class="row" onclick="openCam(${i})">
+        <div class="lead" style="background:${BRAND_C[c.brand]||'#2c2c2e'};color:#fff">${TYPE[c.type]||'—'}</div>
+        <div class="mid"><div class="n">${esc(c.brand)} ${esc(c.model)}</div>
+        <div class="s">${[c.sensor.f, c.year].filter(Boolean).map(esc).join(' · ')||'—'}</div></div>
+        <div class="chev">›</div></div>`;
+    }).join(''):'') +
+    (lens.length?`<div class="grp"><b>镜头</b> · ${lens.length}</div>` + lens.map(i=>{
+      const l=D.lenses[i], f=lensFmt(l);
+      return `<div class="row" onclick="openLens(${i})">
+        <div class="lead">${l.focals.length}</div>
+        <div class="mid"><div class="n">${esc(l.make)} ${esc(l.series)}</div>
+        <div class="s">${esc(l.mounts.join('/'))}${l.anamorphic?' · '+l.squeeze+'×':''}</div></div>
+        ${fmtTag(f.label,f.cls)}<div class="chev">›</div></div>`;
+    }).join(''):'');
+}
+
+/* ---------- 计算器 ---------- */
+function quickStorage(i){
+  go('tool');
+  setTimeout(()=>{ const s=document.getElementById('stCam'); if(s){ s.value=i; fillModes(); } },0);
+}
+function renderTools(){
+  const camOpts = D.cameras.map((c,i)=>({c,i})).filter(({c})=>(c.modes||[]).some(m=>m.mbps))
+    .map(({c,i})=>`<option value="${i}">${esc(c.brand)} ${esc(c.model)}</option>`).join('');
+  const gateOpts = (sel)=>D.gates.map((g,i)=>`<option value="${i}" ${g.name.indexOf(sel)===0?'selected':''}>${esc(g.name)} — ${nfmt(g.w,2)}×${nfmt(g.h,2)}</option>`).join('');
+  $('#view').innerHTML = `
+  <div class="lg">计算 <small>存储 / 景深 / 等效 / 兼容</small></div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:15px;font-weight:600;margin-bottom:10px">存储 / 录制时长</div>
+    <div class="field"><label>机身</label><select id="stCam" onchange="fillModes()">${camOpts}</select></div>
+    <div class="field"><label>记录模式</label><select id="stMode" onchange="fillFps()"></select></div>
+    <div class="grid2">
+      <div class="field"><label>帧率</label><select id="stFps"></select></div>
+      <div class="field"><label>码率 Mb/s</label><input id="stMb" type="number" step="1" inputmode="decimal"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>时长（时）</label><input id="stH" type="number" min="0" value="1" inputmode="numeric"></div>
+      <div class="field"><label>分</label><input id="stM" type="number" min="0" max="59" value="0" inputmode="numeric"></div>
+    </div>
+    <div class="out"><div class="big" id="stOut">—</div><div class="note" id="stNote"></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:15px;font-weight:600;margin-bottom:10px">景深</div>
+    <div class="grid2">
+      <div class="field"><label>焦距 mm</label><input id="dofF" type="number" value="35" inputmode="decimal" oninput="calcDof()"></div>
+      <div class="field"><label>T 档</label><input id="dofT" type="number" value="2.8" step="0.1" inputmode="decimal" oninput="calcDof()"></div>
+    </div>
+    <div class="field"><label>对焦距离 m</label><input id="dofD" type="number" value="3" step="0.1" inputmode="decimal" oninput="calcDof()"></div>
+    <div class="field"><label>画幅门（决定弥散圆）</label><select id="dofGate" onchange="calcDof()">${gateOpts('Super 35 (4-perf')}</select></div>
+    <div class="out"><div class="big" id="dofOut">—</div><div class="note" id="dofNote"></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:15px;font-weight:600;margin-bottom:10px">等效焦距</div>
+    <div class="field"><label>焦距 mm</label><input id="eqF" type="number" value="50" inputmode="decimal" oninput="calcEq()"></div>
+    <div class="grid2">
+      <div class="field"><label>从</label><select id="eqFrom" onchange="calcEq()">${gateOpts('Super 35 (4-perf')}</select></div>
+      <div class="field"><label>到</label><select id="eqTo" onchange="calcEq()">${gateOpts('VistaVision')}</select></div>
+    </div>
+    <div class="out"><div class="big" id="eqOut">—</div><div class="note" id="eqNote"></div></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:600;margin-bottom:10px">镜头 × 机身，能拍什么</div>
+    <div class="field"><label>镜头系列</label><select id="cpLens" onchange="cpFillFocal()">
+      ${LENS_MAKES.map(mk=>`<optgroup label="${esc(mk)}">${D.lenses.map((l,i)=>({l,i})).filter(({l})=>l.make===mk).map(({l,i})=>`<option value="${i}">${esc(l.series)}</option>`).join('')}</optgroup>`).join('')}
+    </select></div>
+    <div class="grid2">
+      <div class="field"><label>焦段</label><select id="cpFocal" onchange="cpRun()"></select></div>
+      <div class="field"><label>机身</label><select id="cpCam" onchange="cpRun()">
+        ${D.cameras.map((c,i)=>`<option value="${i}">${esc(c.brand)} ${esc(c.model)}</option>`).join('')}
+      </select></div>
+    </div>
+    <div id="cpOut"></div>
+  </div>`;
+  ['stH','stM','stMb'].forEach(id=>{const el=document.getElementById(id); if(el) el.addEventListener('input',calcStorage);});
+  fillModes(); calcDof(); calcEq(); cpFillFocal();
+}
+function camOfSel(){ return D.cameras[+document.getElementById('stCam').value]; }
+function fillModes(){
+  const c = camOfSel(); if(!c) return;
+  const ms = (c.modes||[]).filter(m=>m.mbps);
+  document.getElementById('stMode').innerHTML = ms.map((m,i)=>`<option value="${i}">${esc(m.mode)} · ${esc(m.codec||'')}</option>`).join('');
+  fillFps();
+}
+function fillFps(){
+  const c = camOfSel(); const ms = (c.modes||[]).filter(m=>m.mbps);
+  const m = ms[+document.getElementById('stMode').value] || ms[0]; if(!m) return;
+  const rates = new Set();
+  if (m.byFps) Object.keys(m.byFps).forEach(k=>rates.add(+k));
+  if (m.rates) m.rates.forEach(r=>rates.add(+r));
+  const list = [...rates].filter(r=>r>0).sort((a,b)=>a-b);
+  const el = document.getElementById('stFps');
+  el.innerHTML = list.length ? list.map(r=>`<option>${r}</option>`).join('') : '<option value="">—</option>';
+  if (list.length) el.value = String(list.reduce((p,c2)=> Math.abs(c2-24)<Math.abs(p-24)?c2:p, list[0]));
+  el.onchange = pickMb;
+  pickMb();
+}
+function pickMb(){
+  const c = camOfSel(); const ms = (c.modes||[]).filter(m=>m.mbps);
+  const m = ms[+document.getElementById('stMode').value] || ms[0]; if(!m) return;
+  const fps = +document.getElementById('stFps').value;
+  const nums = a => a.filter(n=>typeof n==='number');
+  let v = null, hint = '';
+  if (m.byFps && m.byFps[String(fps)] != null){
+    const x = m.byFps[String(fps)];
+    v = Array.isArray(x) ? Math.max(...nums(x)) : x;
+    hint = `${fps} fps 数据值`;
+  }
+  if (v == null && m.mbps){
+    const arr = Array.isArray(m.mbps) ? nums(m.mbps) : [m.mbps];
+    if (arr.length>=2 && m.rates && m.rates.length){
+      const lo=Math.min(...m.rates), hi=Math.max(...m.rates), a=Math.min(...arr), b=Math.max(...arr);
+      v = hi>lo ? a+(b-a)*(fps-lo)/(hi-lo) : a;
+      hint = `${fps} fps 在 ${a}–${b} Mb/s 区间插值`;
+    } else { v = Math.min(...arr); hint = '按区间下限'; }
+  }
+  document.getElementById('stMb').value = v ? Math.round(v) : '';
+  window.__mbHint = hint;
+  calcStorage();
+}
+function calcStorage(){
+  const mb = +document.getElementById('stMb').value;
+  const secs = (+document.getElementById('stH').value||0)*3600 + (+document.getElementById('stM').value||0)*60;
+  if (!mb || !secs){ document.getElementById('stOut').textContent='—'; document.getElementById('stNote').textContent=''; return; }
+  const gb = mb*secs/8/1000;
+  document.getElementById('stOut').textContent = gb>=1000 ? nfmt(gb/1000,2)+' TB' : nfmt(gb,1)+' GB';
+  document.getElementById('stNote').textContent = `按 ${nfmt(mb,0)} Mb/s 估算${window.__mbHint?'（'+window.__mbHint+'）':''} · 每小时 ${nfmt(mb*0.45,1)} GB · 可变码率再多留 5–10%`;
+}
+function calcDof(){
+  const f=+document.getElementById('dofF').value, N=+document.getElementById('dofT').value, d=+document.getElementById('dofD').value;
+  const g = D.gates[+document.getElementById('dofGate').value];
+  if(!f||!N||!d) return;
+  const coc = diag(g.w,g.h)/1730, s=d*1000;
+  const H = f*f/(N*coc)+f;
+  const near = s*(H-f)/(H+s-2*f);
+  const far = s<H ? s*(H-f)/(H-s) : Infinity;
+  document.getElementById('dofOut').textContent = `景深 ${far===Infinity?'∞':nfmt((far-near)/1000,2)+' m'}`;
+  document.getElementById('dofNote').innerHTML = `近 ${nfmt(near/1000,2)} m · 远 ${far===Infinity?'∞':nfmt(far/1000,2)+' m'} · 超焦距 ${nfmt(H/1000,1)} m · 弥散圆 ${nfmt(coc,4)} mm`;
+}
+function calcEq(){
+  const f=+document.getElementById('eqF').value;
+  const a=D.gates[+document.getElementById('eqFrom').value], b=D.gates[+document.getElementById('eqTo').value];
+  if(!f||!a||!b) return;
+  const k = diag(b.w,b.h)/diag(a.w,a.h);
+  document.getElementById('eqOut').textContent = `${nfmt(f*k,1)} mm`;
+  document.getElementById('eqNote').textContent = `${f}mm 在 ${a.name} 上 ≈ ${nfmt(f*k,1)}mm 于 ${b.name}（系数 ${nfmt(k,3)}）`;
+}
+function cpFillFocal(){
+  const i = +document.getElementById('cpLens').value, l = D.lenses[i];
+  document.getElementById('cpFocal').innerHTML = l.focals.map(f=>`<option>${esc(f)}</option>`).join('');
+  cpRun();
+}
+function cpRun(){
+  const i = +document.getElementById('cpLens').value, l = D.lenses[i];
+  const f = document.getElementById('cpFocal').value, ic = (l.sp[f]||{}).image_circle_mm;
+  const c = D.cameras[+document.getElementById('cpCam').value];
+  const sq = l.anamorphic ? (l.squeeze || 2) : null;
+  let gates = (c.gates||[]).slice();
+  if (!gates.length && c.sensor.w) gates = [{res:'传感器全幅', name:c.sensor.f||'—', w:c.sensor.w, h:c.sensor.h}];
+  const out = document.getElementById('cpOut');
+  if (!gates.length){ out.innerHTML = `<div class="out"><div class="note">这台机身没有画幅门数据</div></div>`; return; }
+  if (!ic){ out.innerHTML = `<div class="out"><div class="note">${esc(l.make)} ${esc(l.series)} ${esc(f)} 没有像场数据</div></div>`; return; }
+  let okN = 0;
+  const rows = gates.map(g=>{
+    const need = diag(g.w,g.h), ok = ic >= need;
+    if (ok) okN++;
+    const asp = sq ? (g.w*sq/g.h) : null;
+    return `<tr><td>${esc(g.res)}<br><span style="color:var(--dim2);font-size:11.5px">${esc(g.name)} ${nfmt(g.w,1)}×${nfmt(g.h,1)}</span></td>
+      <td class="n">${nfmt(need,1)}</td>
+      <td class="n">${ok?'<span style="color:var(--ok)">覆盖</span>':'<span style="color:var(--warn)">失光</span>'}</td>
+      ${sq?`<td class="n">${nfmt(asp,2)}:1</td>`:''}</tr>`;
+  }).join('');
+  out.innerHTML = `<div class="out"><div class="big ${okN===gates.length?'ok':''}">${okN} / ${gates.length} 个格式</div>
+    <div class="note">${esc(l.make)} ${esc(l.series)} ${esc(f)} · Ø${nfmt(ic,1)} mm${sq?' · '+sq+'× 变形':''}</div></div>
+    <div class="box" style="margin:10px 0 0"><table>
+      <tr><th>格式</th><th class="n">需 Ø</th><th class="n">判定</th>${sq?'<th class="n">解压</th>':''}</tr>${rows}</table></div>`;
+}
+
+/* ---------- 启动 ---------- */
+go('cam');
+</script>
+</body>
+</html>
