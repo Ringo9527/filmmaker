@@ -652,7 +652,7 @@ function viewCam(i){
     <div class="box"><table>
       <tr><th>模式</th><th>编码</th><th class="n">fps</th><th class="n">Mb/s</th></tr>
       ${modes.slice(0,S.modeLimit).map(m=>`<tr>
-        <td>${esc(m.mode)}</td>
+        <td>${esc(m.mode)}${m.w?`<br><span style="color:var(--dim);font-size:11px">${m.w}×${m.h}</span>`:''}</td>
         <td style="color:var(--dim);font-size:12px">${esc([m.codec, m.bit?m.bit+'bit':null, m.chroma].filter(Boolean).join(' '))||'—'}</td>
         <td class="n">${m.fps?nfmt(m.fps,2):'—'}</td>
         <td class="n">${m.mbps&&(Array.isArray(m.mbps)?m.mbps.some(n=>typeof n==='number'):true)?(Array.isArray(m.mbps)?m.mbps.join('–'):m.mbps):(rawRate(m,24)?'≈'+Math.round(rawRate(m,24)/10)*10+'<span style="color:var(--dim)">*</span>':'—')}</td></tr>`).join('')}
