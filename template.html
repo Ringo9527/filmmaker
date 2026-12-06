@@ -298,7 +298,7 @@ function openCam(i){
     ${modes.length?`<div class="sect">记录模式（码率 Mb/s）</div>
       <div class="card" style="padding:8px 13px;overflow-x:auto"><table>
       <tr><th>模式</th><th>编码</th><th class="n">fps</th><th class="n">Mb/s</th></tr>
-      ${modes.map(m=>`<tr><td>${esc(m.mode)}</td><td class="s">${esc(m.codec||'')}<br>${[m.bit?m.bit+'bit':null,m.chroma].filter(Boolean).join(' ')}</td><td class="n">${m.fps?nfmt(m.fps,2):'—'}</td><td class="n">${m.mbps?(Array.isArray(m.mbps)?m.mbps.join('–'):m.mbps):'—'}</td></tr>`).join('')}
+      ${modes.map(m=>`<tr><td>${esc(m.mode)}${m.w?`<br><span style="color:var(--dim);font-size:11px">${m.w}×${m.h}</span>`:''}</td><td class="s">${esc(m.codec||'')}<br>${[m.bit?m.bit+'bit':null,m.chroma].filter(Boolean).join(' ')}</td><td class="n">${m.fps?nfmt(m.fps,2):'—'}</td><td class="n">${m.mbps?(Array.isArray(m.mbps)?m.mbps.join('–'):m.mbps):'—'}</td></tr>`).join('')}
       </table></div>`:''}`;
   window.scrollTo(0,0);
 }
