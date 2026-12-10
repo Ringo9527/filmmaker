@@ -439,8 +439,11 @@ function applySnap(s){
   paintFavBtn(); render(); window.scrollTo(0,0);
 }
 let hStack=[];
-try{ hStack=JSON.parse(sessionStorage.getItem('appStack')||'[]'); }catch(e){ hStack=[]; }
-function persistStack(){ try{ sessionStorage.setItem('appStack', JSON.stringify(hStack)); }catch(e){} }
+try{ hStack=JSON.parse(sessionStorage.getItem('appStack')||'null') || JSON.parse(localStorage.getItem('appStack')||'null') || []; }catch(e){ hStack=[]; }
+function persistStack(){
+  try{ sessionStorage.setItem('appStack', JSON.stringify(hStack)); }catch(e){}
+  try{ localStorage.setItem('appStack', JSON.stringify(hStack)); }catch(e){}
+}
 function curN(){ return (history.state && typeof history.state.n==='number') ? history.state.n : -1; }
 function pushNav(){
   const n = curN()+1;
@@ -451,7 +454,13 @@ function pushNav(){
   const m = location.hash.match(/^#h(\d+)$/);
   const n = m ? +m[1] : -1;
   if (n>=0 && n<hStack.length){ history.replaceState({n:n}, '', location.hash); applySnap(hStack[n]); }
-  else { hStack=[appSnap()]; persistStack(); history.replaceState({n:0}, '', '#h0'); }
+  else {
+    // reload without hash (some browsers reload base URL on back): restore last level
+    let isReload = false;
+    try{ isReload = performance.getEntriesByType('navigation')[0].type === 'reload'; }catch(e){}
+    if (isReload && hStack.length){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); applySnap(hStack[hStack.length-1]); }
+    else { hStack=[appSnap()]; persistStack(); history.replaceState({n:0}, '', '#h0'); }
+  }
 })();
 window.addEventListener('popstate', e=>{
   const n = (e.state && typeof e.state.n==='number') ? e.state.n : curN();
