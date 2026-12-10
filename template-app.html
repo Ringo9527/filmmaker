@@ -451,23 +451,28 @@ function persistStack(){
   try{ localStorage.setItem('appStack', v); }catch(e){}
 }
 function curN(){ return (history.state && typeof history.state.n==='number') ? history.state.n : -1; }
+/* hStack[k] = 用户停留在第 k 条历史记录时看到的页面视图（由 render() 惰性写入）。
+   进入新层级 push 占位 null，离开该层或 render 时回填，保证 popstate/恢复时拿到"当时看到的页面"。 */
 function pushNav(){
-  const n = curN()+1;
-  hStack = hStack.slice(0, n); hStack.push(appSnap()); persistStack();
-  try{ history.pushState({n:n}, '', '#h'+n); }catch(e){}
+  const cur = curN();
+  if (cur>=0 && cur<hStack.length){ hStack[cur]=appSnap(); }
+  const n = cur+1;
+  hStack = hStack.slice(0, n); hStack.push(null); persistStack();
+  try{ history.pushState({n:n}, '', '#h'+n); }catch(e){ hStack.pop(); persistStack(); }
 }
 (function initHist(){
   const m = location.hash.match(/^#h(\d+)$/);
   const n = m ? +m[1] : -1;
-  if (n>=0 && n<hStack.length){ history.replaceState({n:n}, '', location.hash); applySnap(hStack[n]); }
+  if (n>=0 && n<hStack.length && hStack[n]){ history.replaceState({n:n}, '', location.hash); applySnap(hStack[n]); }
   else {
-    // vivo-style browsers reload the ROOT url (no hash) on back: treat as an implicit back.
     let navType = '';
     try{ navType = performance.getEntriesByType('navigation')[0].type; }catch(e){}
     const fresh = hStack.length && (Date.now() - hTs < 1800000);
-    if (navType==='reload' && hStack.length){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); applySnap(hStack[hStack.length-1]); }
-    else if (fresh){ // no-hash load with fresh stack: vivo's back-reload consumed one level
-      const t = Math.max(0, hStack.length-2);
+    // vivo 式返回：整页重载回根 URL（无 hash），等于消耗掉一层 → 恢复上一层
+    if (navType==='reload' && hStack[hStack.length-1]){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); hStack=hStack.slice(0,hStack.length); applySnap(hStack[hStack.length-1]); }
+    else if (fresh && hStack.length>=2 && hStack[hStack.length-2]){
+      const t = hStack.length-2;
+      hStack = hStack.slice(0, t+1); persistStack();
       history.replaceState({n:t}, '', '#h'+t); applySnap(hStack[t]);
     }
     else { hStack=[appSnap()]; persistStack(); history.replaceState({n:0}, '', '#h0'); }
@@ -475,8 +480,7 @@ function pushNav(){
 })();
 window.addEventListener('popstate', e=>{
   const n = (e.state && typeof e.state.n==='number') ? e.state.n : curN();
-  if (n>=0 && n<hStack.length) applySnap(hStack[n]);
-  else if (hStack.length) applySnap(hStack[hStack.length-1]);
+  if (n>=0 && n<hStack.length && hStack[n]) applySnap(hStack[n]);
 });
 
 /* ---------- 渲染入口 ---------- */
@@ -489,6 +493,7 @@ function render(){
   else if (S.tab==='cam'){ topbar('机身'); renderCamList(); }
   else { topbar('镜头'); renderLensList(); }
   syncRefSel();
+  try{ const c=curN(); if (c>=0 && c<hStack.length){ hStack[c]=appSnap(); persistStack(); } }catch(e){}
 }
 
 /* ---------- 机身列表：品牌（大类）→ 系列（小类）→ 型号 ---------- */
