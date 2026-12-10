@@ -169,6 +169,30 @@ data = {'lenses': lenses, 'cameras': cameras, 'gates': gates,
                  'lensFocals': sum(len(l['focals']) for l in lenses),
                  'cameras': len(cameras), 'gates': len(gates)}}
 
+# ---- 条目配图：img/<lens|cam>/<slug>.jpg 自动挂到条目（无文件则不加字段） ----
+def uslug(s):
+    return re.sub(r'[^a-z0-9]+', '-', (s or '').lower()).strip('-') or 'x'
+
+def img_for(kind, make, name):
+    d = BASE / 'img' / kind
+    if not d.is_dir():
+        return None
+    base = uslug((make or '') + ' ' + (name or ''))
+    for ext in ('.jpg', '.jpeg', '.png', '.webp'):
+        if (d / (base + ext)).is_file():
+            return f'img/{kind}/{base}{ext}'
+    return None
+
+for l in lenses:
+    p = img_for('lens', l['make'], l['series'])
+    if p:
+        l['img'] = p
+for c in cameras:
+    p = img_for('cam', c['brand'], c['model'])
+    if p:
+        c['img'] = p
+n_img = sum(1 for l in lenses if 'img' in l) + sum(1 for c in cameras if 'img' in c)
+
 import os
 TPL = os.environ.get('TPL', 'template.html')
 OUT = os.environ.get('OUT', 'filmmaker-tools.html')
@@ -177,5 +201,5 @@ payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<
 out = tpl.replace('/*__DATA__*/', payload)
 path = BASE / OUT
 path.write_text(out, encoding='utf-8')
-print('items:', data['meta'], 'size MB:', round(len(out.encode()) / 1048576, 2))
+print('items:', data['meta'], 'imgs:', n_img, 'size MB:', round(len(out.encode()) / 1048576, 2))
 json.dump(data, open(BASE / 'merged.json', 'w'), ensure_ascii=False)
