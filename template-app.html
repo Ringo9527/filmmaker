@@ -463,17 +463,19 @@ function pushNav(){
 (function initHist(){
   const m = location.hash.match(/^#h(\d+)$/);
   const n = m ? +m[1] : -1;
-  if (n>=0 && n<hStack.length && hStack[n]){ history.replaceState({n:n}, '', location.hash); applySnap(hStack[n]); }
+  // 只记账不渲染：此时脚本尚未执行完，提前 render 会因依赖未就绪而白屏。
+  // 实际恢复推迟到脚本末尾"启动"处（window.__restore）。
+  if (n>=0 && n<hStack.length && hStack[n]){ history.replaceState({n:n}, '', location.hash); window.__restore = hStack[n]; }
   else {
     let navType = '';
     try{ navType = performance.getEntriesByType('navigation')[0].type; }catch(e){}
     const fresh = hStack.length && (Date.now() - hTs < 1800000);
     // vivo 式返回：整页重载回根 URL（无 hash），等于消耗掉一层 → 恢复上一层
-    if (navType==='reload' && hStack[hStack.length-1]){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); hStack=hStack.slice(0,hStack.length); applySnap(hStack[hStack.length-1]); }
+    if (navType==='reload' && hStack[hStack.length-1]){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); window.__restore = hStack[hStack.length-1]; }
     else if (fresh && hStack.length>=2 && hStack[hStack.length-2]){
       const t = hStack.length-2;
       hStack = hStack.slice(0, t+1); persistStack();
-      history.replaceState({n:t}, '', '#h'+t); applySnap(hStack[t]);
+      history.replaceState({n:t}, '', '#h'+t); window.__restore = hStack[t];
     }
     else { hStack=[appSnap()]; persistStack(); history.replaceState({n:0}, '', '#h0'); }
   }
@@ -1172,7 +1174,8 @@ function cpRun(){
 }
 
 /* ---------- 启动 ---------- */
-go('cam');
+if (window.__restore){ applySnap(window.__restore); window.__restore = null; }
+else { go('cam'); }
 </script>
 </body>
 </html>
