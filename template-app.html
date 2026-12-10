@@ -430,7 +430,7 @@ function openCam(i){ pushNav(); S.cur={kind:'cam', i}; S.tab='cam'; cycleTab('ca
 function openLens(i){ pushNav(); S.cur={kind:'lens', i}; S.tab='lens'; cycleTab('lens'); paintFavBtn(); render(); window.scrollTo(0,0); }
 function cycleTab(t){ ['cam','lens','tool','fav'].forEach(k=>{const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on',k===t);}); }
 
-/* ---------- 原生返回手势（History API） ---------- */
+/* ---------- 原生返回手势（History API + 唯一 hash，规避 iOS 同 URL 刷新坑） ---------- */
 function appSnap(){ return {tab:S.tab, brand:S.brand, line:S.line, cur:S.cur, q:S.q, onlyOk:S.onlyOk}; }
 function applySnap(s){
   if(!s) return;
@@ -438,9 +438,26 @@ function applySnap(s){
   ['cam','lens','tool','fav'].forEach(k=>{const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on', k===S.tab);});
   paintFavBtn(); render(); window.scrollTo(0,0);
 }
-function pushNav(){ try{ history.pushState({app:appSnap()}, ''); }catch(e){} }
-history.replaceState({app:appSnap()}, '');
-window.addEventListener('popstate', e=>{ applySnap(e.state && e.state.app ? e.state.app : null); });
+let hStack=[];
+try{ hStack=JSON.parse(sessionStorage.getItem('appStack')||'[]'); }catch(e){ hStack=[]; }
+function persistStack(){ try{ sessionStorage.setItem('appStack', JSON.stringify(hStack)); }catch(e){} }
+function curN(){ return (history.state && typeof history.state.n==='number') ? history.state.n : -1; }
+function pushNav(){
+  const n = curN()+1;
+  hStack = hStack.slice(0, n); hStack.push(appSnap()); persistStack();
+  try{ history.pushState({n:n}, '', '#h'+n); }catch(e){}
+}
+(function initHist(){
+  const m = location.hash.match(/^#h(\d+)$/);
+  const n = m ? +m[1] : -1;
+  if (n>=0 && n<hStack.length){ history.replaceState({n:n}, '', location.hash); applySnap(hStack[n]); }
+  else { hStack=[appSnap()]; persistStack(); history.replaceState({n:0}, '', '#h0'); }
+})();
+window.addEventListener('popstate', e=>{
+  const n = (e.state && typeof e.state.n==='number') ? e.state.n : curN();
+  if (n>=0 && n<hStack.length) applySnap(hStack[n]);
+  else if (hStack.length) applySnap(hStack[hStack.length-1]);
+});
 
 /* ---------- 渲染入口 ---------- */
 function render(){
