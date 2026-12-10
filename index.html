@@ -329,6 +329,7 @@ function refPick(compact, gateOverride, lAnamorphic){
 function setRef(id){ saveRef(id); render(); window.scrollTo(0,0); }
 function useCamAsRef(i){
   saveRef(D.cameras[i].id);
+  pushNav();
   S.cur=null; S.brand=null; S.line=null; S.q=''; S.onlyOk=false;
   S.tab='lens'; cycleTab('lens'); paintFavBtn(); render(); window.scrollTo(0,0);
 }
@@ -405,6 +406,7 @@ const LENS_MAKES = [...new Set(D.lenses.map(l=>l.make))].sort();
 
 /* ---------- 导航 ---------- */
 function go(tab){
+  pushNav();
   S.tab=tab; S.brand=null; S.line=null; S.q=''; S.cur=null;
   ['cam','lens','tool','fav'].forEach(k=>{
     const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on', k===tab);
@@ -412,6 +414,7 @@ function go(tab){
   paintFavBtn(); render(); window.scrollTo(0,0);
 }
 function back(){
+  if (canBack()) { history.back(); return; }
   if (S.cur) S.cur=null;
   else if (S.line) S.line=null;
   else if (S.brand) S.brand=null;
@@ -423,14 +426,27 @@ function topbar(title, isBack){
   document.getElementById('ttl').textContent = title;
   document.getElementById('top').classList.toggle('has-back', !!isBack || canBack());
 }
-function openCam(i){ S.cur={kind:'cam', i}; S.tab='cam'; cycleTab('cam'); paintFavBtn(); render(); window.scrollTo(0,0); }
-function openLens(i){ S.cur={kind:'lens', i}; S.tab='lens'; cycleTab('lens'); paintFavBtn(); render(); window.scrollTo(0,0); }
+function openCam(i){ pushNav(); S.cur={kind:'cam', i}; S.tab='cam'; cycleTab('cam'); paintFavBtn(); render(); window.scrollTo(0,0); }
+function openLens(i){ pushNav(); S.cur={kind:'lens', i}; S.tab='lens'; cycleTab('lens'); paintFavBtn(); render(); window.scrollTo(0,0); }
 function cycleTab(t){ ['cam','lens','tool','fav'].forEach(k=>{const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on',k===t);}); }
+
+/* ---------- 原生返回手势（History API） ---------- */
+function appSnap(){ return {tab:S.tab, brand:S.brand, line:S.line, cur:S.cur, q:S.q, onlyOk:S.onlyOk}; }
+function applySnap(s){
+  if(!s) return;
+  S.tab=s.tab; S.brand=s.brand; S.line=s.line; S.cur=s.cur; S.q=s.q||''; S.onlyOk=!!s.onlyOk;
+  ['cam','lens','tool','fav'].forEach(k=>{const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on', k===S.tab);});
+  paintFavBtn(); render(); window.scrollTo(0,0);
+}
+function pushNav(){ try{ history.pushState({app:appSnap()}, ''); }catch(e){} }
+history.replaceState({app:appSnap()}, '');
+window.addEventListener('popstate', e=>{ applySnap(e.state && e.state.app ? e.state.app : null); });
 
 /* ---------- 渲染入口 ---------- */
 function render(){
   if (S.cur && S.cur.kind==='cam') viewCam(S.cur.i);
   else if (S.cur && S.cur.kind==='lens') viewLens(S.cur.i);
+  else if (S.cur && S.cur.kind==='cmp') openCompare(S.cur.i);
   else if (S.tab==='tool'){ topbar('计算'); renderTools(); }
   else if (S.tab==='fav'){ topbar('收藏'); renderFav(); }
   else if (S.tab==='cam'){ topbar('机身'); renderCamList(); }
@@ -462,8 +478,8 @@ function lineStats(brand){
   return Object.entries(m).map(([line,v])=>({line, ...v}))
     .sort((a,b)=> (b.newest||0)-(a.newest||0) || b.n-a.n || a.line.localeCompare(b.line));
 }
-function pickBrand(b){ S.brand=b; S.line=null; S.q=''; render(); window.scrollTo(0,0); }
-function pickLine(l){ S.line=l||null; render(); window.scrollTo(0,0); }
+function pickBrand(b){ pushNav(); S.brand=b; S.line=null; S.q=''; render(); window.scrollTo(0,0); }
+function pickLine(l){ pushNav(); S.line=l||null; render(); window.scrollTo(0,0); }
 function onSearch(v){
   S.q = v.trim();
   const pos = document.getElementById('q') ? document.getElementById('q').selectionStart : 0;
@@ -672,6 +688,7 @@ function viewCam(i){
 
 /* ---------- 对比 ---------- */
 function openCompare(i){
+  pushNav();
   const a = D.cameras[i];
   const others = CAM_SORTED.filter(o=>o.i!==i);
   S.cur = {kind:'cmp', i};
