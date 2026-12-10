@@ -438,11 +438,17 @@ function applySnap(s){
   ['cam','lens','tool','fav'].forEach(k=>{const b=document.getElementById('tb-'+k); if(b) b.classList.toggle('on', k===S.tab);});
   paintFavBtn(); render(); window.scrollTo(0,0);
 }
-let hStack=[];
-try{ hStack=JSON.parse(sessionStorage.getItem('appStack')||'null') || JSON.parse(localStorage.getItem('appStack')||'null') || []; }catch(e){ hStack=[]; }
+let hStack=[], hTs=0;
+try{
+  const raw = JSON.parse(sessionStorage.getItem('appStack')||'null') || JSON.parse(localStorage.getItem('appStack')||'null');
+  if (Array.isArray(raw)) { hStack=raw; }
+  else if (raw && Array.isArray(raw.s)) { hStack=raw.s; hTs=raw.ts||0; }
+}catch(e){ hStack=[]; }
 function persistStack(){
-  try{ sessionStorage.setItem('appStack', JSON.stringify(hStack)); }catch(e){}
-  try{ localStorage.setItem('appStack', JSON.stringify(hStack)); }catch(e){}
+  hTs=Date.now();
+  const v=JSON.stringify({s:hStack, ts:hTs});
+  try{ sessionStorage.setItem('appStack', v); }catch(e){}
+  try{ localStorage.setItem('appStack', v); }catch(e){}
 }
 function curN(){ return (history.state && typeof history.state.n==='number') ? history.state.n : -1; }
 function pushNav(){
@@ -455,10 +461,15 @@ function pushNav(){
   const n = m ? +m[1] : -1;
   if (n>=0 && n<hStack.length){ history.replaceState({n:n}, '', location.hash); applySnap(hStack[n]); }
   else {
-    // reload without hash (some browsers reload base URL on back): restore last level
+    // vivo-style browsers reload the ROOT url (no hash) on back: treat as an implicit back.
     let navType = '';
     try{ navType = performance.getEntriesByType('navigation')[0].type; }catch(e){}
-    if ((navType==='reload' || navType==='back_forward') && hStack.length){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); applySnap(hStack[hStack.length-1]); }
+    const fresh = hStack.length && (Date.now() - hTs < 1800000);
+    if (navType==='reload' && hStack.length){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); applySnap(hStack[hStack.length-1]); }
+    else if (fresh){ // no-hash load with fresh stack: vivo's back-reload consumed one level
+      const t = Math.max(0, hStack.length-2);
+      history.replaceState({n:t}, '', '#h'+t); applySnap(hStack[t]);
+    }
     else { hStack=[appSnap()]; persistStack(); history.replaceState({n:0}, '', '#h0'); }
   }
 })();
