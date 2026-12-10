@@ -456,9 +456,9 @@ function pushNav(){
   if (n>=0 && n<hStack.length){ history.replaceState({n:n}, '', location.hash); applySnap(hStack[n]); }
   else {
     // reload without hash (some browsers reload base URL on back): restore last level
-    let isReload = false;
-    try{ isReload = performance.getEntriesByType('navigation')[0].type === 'reload'; }catch(e){}
-    if (isReload && hStack.length){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); applySnap(hStack[hStack.length-1]); }
+    let navType = '';
+    try{ navType = performance.getEntriesByType('navigation')[0].type; }catch(e){}
+    if ((navType==='reload' || navType==='back_forward') && hStack.length){ history.replaceState({n:hStack.length-1}, '', '#h'+(hStack.length-1)); applySnap(hStack[hStack.length-1]); }
     else { hStack=[appSnap()]; persistStack(); history.replaceState({n:0}, '', '#h0'); }
   }
 })();
