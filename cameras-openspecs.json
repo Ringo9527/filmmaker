@@ -278101,8 +278101,7 @@
      "AES (1)*",
      "3-pin XLR (1)*",
      "5-pin XLR (1)*"
-    ],
-    "about": "Successor to the Red One, the Red Epic continues the focus on high-resolution raw recording (offering up to 5K), along with new color science, improved low-light performance, high frame-rates, and a modular body design that allows for adding modules specific to one's needs. Like previous Red cameras, it records to a proprietary raw format."
+    ]
    }
   },
   {
@@ -283495,8 +283494,7 @@
      "AES (1)*",
      "3-pin XLR (1)*",
      "5-pin XLR (1)*"
-    ],
-    "about": "Dragon is a sensor upgrade to the Red Scarlet, offering resolutions up to 6K, higher dynamic range, and improved low-light performance.\n\nLike the Red Epic, the Scarlet continues the focus on high-resolution raw recording, along with a modular body design that allows for high customization. Its primarily limitation compared to the Epic is high frame rates. Like previous Red cameras, it records to a proprietary raw format."
+    ]
    }
   },
   {
@@ -286392,8 +286390,7 @@
      "AES (1)*",
      "3-pin XLR (1)*",
      "5-pin XLR (1)*"
-    ],
-    "about": "The Red Scarlet, which shares a body design with the Epic, continues the focus on high-resolution raw recording, along with new color science, improved low-light performance, and a modular body design that allows for high customization. Its primarily limitation compared to the Epic is high frame rates. Like previous Red cameras, it records to a proprietary raw format."
+    ]
    }
   },
   {
@@ -286711,8 +286708,7 @@
     "audio": [
      "Internal Mic (with handle)",
      "XLR (2)"
-    ],
-    "about": "The FS5 includes many features of the FS7 in a considerably smaller and lighter package, along with a variable electronic ND filter and slow motion recording up to 120p (continuous) or 960p (burst mode, with reduced resolution at the slowest speeds). It is limited to the XAVC-L codec, compared to XAVC-I on the FS7. \n\nProRes Raw and Sony Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -287030,8 +287026,7 @@
     "audio": [
      "XLR (2)",
      "Internal Mic (with handle)"
-    ],
-    "about": "The FS5 II features minor updates to the FS5, including color science from the Sony Venice, HDR picture profiles, and improved high-speed frame rates. \n\nProRes Raw and Sony Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -287282,8 +287277,7 @@
     ],
     "audio": [
      "XLR (2)"
-    ],
-    "about": "The FS100 is designed to overcome the limitations of DSLR filmmaking—similar to the F3 with its Super35 sensor, but with a more modular form factor, and consumer-friendly technologies like SD cards instead of SxS, an E mount rather than FZ mount, and AVCHD recording compared to the F3’s XDCAM."
+    ]
    }
   },
   {
@@ -287596,8 +287590,7 @@
     ],
     "audio": [
      "XLR (2)"
-    ],
-    "about": "The FS700 adds numerous features to the FS100 design, most notably slow motion recording, internal ND filters, and 2K and 4K raw output. While impressive for reaching speeds of up to 960p, the slow motion capability is limited to short bursts, and the resolution is progressively reduced at slower speeds. \n\nProRes Raw and Sony Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -287683,8 +287676,7 @@
     ],
     "audio": [
      "XLR (2)"
-    ],
-    "about": "The F35 incorporates a Super35 sensor to Sony’s digital cinema line for the first time. It also introduces S-log recording and comes with a PL mount, an upgrade over the B4 mount on the previous flagship, the F23."
+    ]
    }
   },
   {
@@ -287843,8 +287835,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a7 III keeps the basic design and features of the a7 II, while improving low-light performance, dynamic range, battery life, and high-speed frame rates. It also adds S-log 3 and the ability to record proxies. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons."
+    ]
    }
   },
   {
@@ -288025,8 +288016,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a7R II follows the same design as the a7S, but uses a sensor with a higher megapixel count. This allows for higher resolution stills photography at the expense of low-light performance for both stills and video. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons. The a7R II is also criticized for poor battery life."
+    ]
    }
   },
   {
@@ -288185,8 +288175,7 @@
     "audio": [
      "3.5mm (1)",
      "Internal Mic"
-    ],
-    "about": "The a7R III keeps the basic design and features of the a7R II, while improving dynamic range, battery life, and high-speed frame rates. It also adds S-log 3 and the ability to record proxies. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons."
+    ]
    }
   },
   {
@@ -288562,8 +288551,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a7R V features AI-powered autofocus and white balance, 5-stop image stabilization, and a fully articulating LCD screen. Rolling shutter effects, while improved compared to previous models, are still significant. \n\nIts small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons."
+    ]
    }
   },
   {
@@ -288711,8 +288699,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a7S is known for its exceptional low-light performance and its compact size. Like Sony's digital cinema cameras, it offers S-log recording for maximum dynamic range (though this forces an increase in minimum ISO) and 4K recording if using an external recorder. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons. The a7S is also criticized for poor battery life."
+    ]
    }
   },
   {
@@ -288904,8 +288891,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a7S II offers the same exceptional low light performance as the a7S, and includes improvements such as internal 4K recording, S-log 3, and a lower minimum ISO when using S-log. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons. The a7S II is also criticized for poor battery life."
+    ]
    }
   },
   {
@@ -289460,8 +289446,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a7S III improves on almost every aspect of the a7 series— autofocus, stabilization, rolling shutter, menus, and even the already-exceptional low-light performance. It also introduces two new recording formats: XAVC S-I (for higher bitrates) and XAVC-HS (an H.265 variant of XAVC-S). Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons (however it does offer an articulating LCD screen, unlike its predecessors)."
+    ]
    }
   },
   {
@@ -289620,8 +289605,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a6100 carries many features from Sony’s high-end mirrorless line into an even more compact body, including 4K recording, though it also lacks some features such as picture profiles (including S-log) and a headphone jack. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons."
+    ]
    }
   },
   {
@@ -289791,8 +289775,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a6400 carries many features from Sony’s high-end mirrorless line into an even more compact body, including S-log recording and internal 4K (though it also lacks some features such as a headphone jack). Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons."
+    ]
    }
   },
   {
@@ -289984,8 +289967,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a6500 carries many features from Sony’s high-end mirrorless line into an even more compact body, including S-log recording, internal 4K, and in-body stabilization (though it also lacks some features such as a headphone jack). Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons."
+    ]
    }
   },
   {
@@ -290155,8 +290137,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The a6600 carries many features from Sony’s high-end mirrorless line into an even more compact body, including S-log recording, internal 4K, and in-body stabilization. It also includes a new battery system with almost twice the capacity of other models in the a6000 line. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons."
+    ]
    }
   },
   {
@@ -290472,8 +290453,7 @@
     "audio": [
      "Internal Mic",
      "Lightning (1)"
-    ],
-    "about": "The iPhone 13 Pro adds two major features for filmmakers: ProRes recording brings the high-quality, Hollywood-standard codec to iPhones for the first time, while Cinematic Mode simulates shallow depth of field that can even be adjusted in post. Limitations do exist—iPhones don’t allow for external recording, so ProRes recording time and offload time is constricted, and Cinematic Mode doesn’t work in low light conditions. Finally, ProRes and Cinematic Mode can’t be used at the same time."
+    ]
    }
   },
   {
@@ -290789,8 +290769,7 @@
     "audio": [
      "Lightning (1)",
      "Internal Mic"
-    ],
-    "about": "The iPhone 14 Pro adds a larger sensor for the main 24mm camera, 4K Cinematic Mode, and Action Mode for increased stabilization (albeit at a lower resolution of 2.8K)."
+    ]
    }
   },
   {
@@ -290898,8 +290877,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The X-T2 is Fuji’s first stills camera with a serious focus on video. It offers 4K recording along with a number of film emulation profiles, however compression is limited to 8-bit 4:2:0. Like other mirrorless cameras, its small size and light weight are advantageous when needed, but also a point of criticism for some in terms of ergonomics. It also does not include a headphone jack."
+    ]
    }
   },
   {
@@ -291256,8 +291234,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The X-T3 improves on the X-T2 with 10-bit recording options, reduced rolling shutter, a headphone jack, and new film emulation profiles. Like other mirrorless cameras, its small size and light weight are advantageous when needed, but also a point of criticism for some in terms of ergonomics."
+    ]
    }
   },
   {
@@ -291784,8 +291761,7 @@
     "audio": [
      "3.5mm (1)",
      "Internal Mic"
-    ],
-    "about": "The X-T4 adds an in-body stabilization system, a larger battery with improved runtime, and a new multi-angle LCD screen. Like other mirrorless cameras, its small size and light weight are advantageous when needed, but also a point of criticism for some in terms of ergonomics."
+    ]
    }
   },
   {
@@ -294139,8 +294115,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "5-pin Lemo (1)"
-    ],
-    "about": "The F6 offers full-frame recording at up to 6K.\n\nThe ZCam flagship series combines a lightweight, compact body with comprehensive recording options and an interchangeable lens mount. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons.\n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -294976,8 +294951,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "5-pin Lemo (1)"
-    ],
-    "about": "The F8 offers full-frame recording at up to 8K.\n\nThe ZCam flagship series combines a lightweight, compact body with comprehensive recording options and an interchangeable lens mount. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons.\n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -297058,8 +297032,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "5-pin Lemo (1)"
-    ],
-    "about": "The M4 is the “flagship” version of the original E2, offering all the same features (except camera sync) in a new body with an interchangeable lens mount. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons. Resolution quality is reduced at 240p.\n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -299842,8 +299815,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "5-pin Lemo (1)"
-    ],
-    "about": "The S6 offers Super35 recording at up to 6K.\n\nThe ZCam flagship series combines a lightweight, compact body with comprehensive recording options and an interchangeable lens mount. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons.\n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -300310,8 +300282,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The E2C is an entry-level version of the E2, retaining the compact form factor but with limited resolutions and frame rates, and reduced dynamic range. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons.\n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -300409,8 +300380,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The EX1 inherits features from Sony’s cine and broadcast lineup, offering native 24p, a 1/2\" sensor, a 14x zoom and tapeless SxS recording. An updated model, the EX1R, improves ergonomics and includes HDMI output."
+    ]
    }
   },
   {
@@ -300508,8 +300478,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The EX3 is an update to Sony’s popular EX1 camcorder, featuring a 14x zoom lens, 1/2” sensor, and a new EVF in an improved, more ergonomic design."
+    ]
    }
   },
   {
@@ -300804,8 +300773,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "The Hero 3 Black is smaller, lighter and more capable than its predecessor. It adds a new video mode called ProTune, specifically aimed at filmmakers, that includes a higher bitrate, 24p recording, and a log gamma profile. Its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -301166,8 +301134,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "The Hero 4 Black adds 4K recording at up to 30p, and increased hi-speed frame rates. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -301561,8 +301528,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "The Hero 5 Black adds video stabilization and voice control, and increased hi-speed frame rates. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -301940,8 +301906,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "The Hero 6 Black adds H.265 (HEVC) recording, allowing up to 60p at 4K, and increases hi-speed frame rates for other resolutions. It also improves rolling shutter and image processing in general. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -302429,8 +302394,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "The Hero 7 Black is known for its exceptional image stabilization. It also adds voice control and a new HDR photo mode. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -302942,8 +302906,7 @@
     "audio": [
      "3.5mm (1, with adapter)",
      "Internal Mic"
-    ],
-    "about": "The Hero 8 Black upgrades the image stabilization feature and adds a built-in attachment for mounting quickly to tripods and other accessories. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -303415,8 +303378,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "The Hero 9 Black adds a front-facing screen, higher resolutions, and a Max Lens accessory for wider angles and improved stabilization. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -303846,8 +303808,7 @@
     "audio": [
      "3.5mm (1, with adapter)",
      "Internal Mic"
-    ],
-    "about": "The Hero 10 Black adds higher frame rates, faster menus, and improved stabilization. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -304010,8 +303971,7 @@
     "audio": [
      "Lightning (1)",
      "Internal Mic"
-    ],
-    "about": "Apple’s 2016 iPhone adds a telephoto lens on the “Plus” model and H.265 recording with iOS 11; otherwise its recording capabilities are largely the same as its predecessor, including 4K video and slow motion up to 240p. Despite the large ecosystem of third-party apps and accessories, many obvious limitations still exist for filmmaking, including the small sensor size and inability to accept professional lenses natively.\n\nThird-party apps like Filmic Pro offer increased bitrate options, and are required to capture the full dynamic range."
+    ]
    }
   },
   {
@@ -304185,8 +304145,7 @@
     "audio": [
      "Internal Mic",
      "Lightning (1)"
-    ],
-    "about": "Apple’s 2017 iPhone features a new sensor and improved image processing. It also offers higher frame rates and uses the more efficient H.265/HEVC format by default (though H.264 is still an option). Despite the large ecosystem of third-party apps and accessories, many obvious limitations still exist for filmmaking, including the small sensor size and inability to accept professional lenses natively.\n\nThe X model offers a faster aperture and image stabilization compared to the 8. Third-party apps like Filmic Pro offer increased bitrate options, and are required to capture the full dynamic range."
+    ]
    }
   },
   {
@@ -304358,8 +304317,7 @@
     "audio": [
      "Lightning (1)",
      "Internal Mic"
-    ],
-    "about": "The iPhone 11 Pro features a third lens, adding 13mm ultra-wide to the 26mm wide and 52mm telephoto options. Despite the large ecosystem of third-party apps and accessories, many obvious limitations still exist for filmmaking, including the small sensor size and inability to accept professional lenses natively."
+    ]
    }
   },
   {
@@ -304601,8 +304559,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The PDW-700 adds a 2/3” 3-CCD sensor to Sony’s ENG camera line, offering 4:2:2 HD recording, along with other small improvements to the body design."
+    ]
    }
   },
   {
@@ -304850,8 +304807,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The PDW-850 updates Sony’s flagship ENG camera with a higher-resolution LCD viewfinder, GPS tagging, and reduced weight and power consumption."
+    ]
    }
   },
   {
@@ -305049,8 +305005,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The PMW-500 introduces SxS media to Sony’s ENG cameras, replacing Professional Disc. It uses the same 2/3” CCDs as the F800, and offers 50 Mbps XDCAM recording."
+    ]
    }
   },
   {
@@ -305415,8 +305370,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The PXW-X500 adds several new recording formats to the PMW-500 design, including XAVC-I, XAVC-L, HDCAM-SR, and optional ProRes and DNxHD. It also adds slow motion recording up to 120p, and supports SD and XQD cards."
+    ]
    }
   },
   {
@@ -305685,8 +305639,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The GH5s augments the GH5 with a number of video-specific features, including dual native ISO and greatly improved low-light capability. It also offers a wider field of view than the GH5, but at the expense of the in-body stabilization feature. Disadvantages of the GH series, such as the modestly-sized MFT sensor and difficult ergonomics, apply to the GH5s as well.\n\nProRes Raw and Blackmagic Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -305885,8 +305838,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The HDC-4300 is a live production camera with a focus on high-quality slow-motion recording. It offers frame rates up to 480p in HD or 120p in 4K, with no reduction in image quality. As a live camera, it offers no internal recording."
+    ]
    }
   },
   {
@@ -306029,8 +305981,7 @@
     "audio": [
      "3-pin XLR (2)",
      "5-pin XLR (1)"
-    ],
-    "about": "The HDC-4800 is a live production camera with a focus on high-quality slow-motion recording. It offers frame rates up to 960p in HD or 480p in 4K, with no reduction in image quality. As a live camera, it offers no internal recording."
+    ]
    }
   },
   {
@@ -306166,8 +306117,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The Blackmagic Micro Cinema Camera uses the same sensor as the Pocket Camera inside a highly compact and lightweight body (without an LCD screen), making it ideal for specialized shots like Steadicam, gimbal, and aerial photography."
+    ]
    }
   },
   {
@@ -306292,8 +306242,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The Blackmagic Pocket Camera offers many of the same features as the Cinema Camera in a considerably smaller and lighter package, including a similar 16mm-size sensor with raw and ProRes recording (though limited to HD resolution). The Pocket Camera is often criticized for poor battery life."
+    ]
    }
   },
   {
@@ -307027,8 +306976,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "Mini XLR (1)"
-    ],
-    "about": "A redesign of the original Pocket Cinema Camera, the 4K model is a compact and even more capable camera. It adds features such as dual native ISO, external SSD recording via USB, higher frame rates, and improved battery life."
+    ]
    }
   },
   {
@@ -307674,8 +307622,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "Mini XLR (1)"
-    ],
-    "about": "The Pocket Cinema Camera is made even more capable with the addition of a Super35 sensor, a Canon EF mount, and 6K recording capability. Otherwise it shares the same features as the 4K model, including dual native ISO, external SSD recording via USB, higher frame rates, and improved battery life."
+    ]
    }
   },
   {
@@ -307839,8 +307786,7 @@
     "audio": [
      "Internal Mic",
      "1/4” TRS (2)"
-    ],
-    "about": "The Blackmagic Production Camera improves on the Cinema Camera’s filmic image by adding 4K recording and a Super35 sensor with a global shutter. As it shares the same design as the Cinema Camera, it is criticized for many of the same limitations, including poor ergonomics and an internal battery. It is also less sensitive in low light than its predecessor."
+    ]
    }
   },
   {
@@ -308065,8 +308011,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The Ursa is designed to address criticisms of Blackmagic's previous cameras. It includes higher frame rates, a new form factor, and a user-upgradeable sensor and lens mount. Its heavy weight and large size are widely regard as its primary shortcomings, in addition to poor low-light performance. A sensor upgrade featuring higher frame rates was issued in 2015. "
+    ]
    }
   },
   {
@@ -308298,8 +308243,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The Ursa Mini incorporates most of the larger Ursa's features in a smaller, lighter, and more ergonomic form factor. The 4K model features the same sensor as Blackmagic's other 4K cameras, which offers a filmic, high dynamic range image, but poor low-light performance compared to the 4.6K models. It is also limited to roughly half the slow-motion capabilities of the Ursa."
+    ]
    }
   },
   {
@@ -308431,8 +308375,7 @@
     "audio": [
      "Internal Mic",
      "1/4” TRS (2)"
-    ],
-    "about": "The first camera from Blackmagic Design, the Cinema Camera offers raw and ProRes recording options, and a filmic, high dynamic range image. It is criticized for poor ergonomics, an internal battery, and a smaller-than-Super35 sensor."
+    ]
    }
   },
   {
@@ -308595,8 +308538,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The 1DC is a DSLR specifically marketed for video production. It features a full-frame sensor, 4K recording (albeit with a crop factor), and excellent low-light performance. It is both criticized and praised for its use of MJPEG compression, which is high quality but produces much larger file sizes than H264. Its DSLR ergonomics are also a point of criticism for some."
+    ]
    }
   },
   {
@@ -308815,8 +308757,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The 1DX Mk. II is part of Canon’s top-end DSLR line. It inherits video features from the 1DC, such as MJPEG recording, and offers improved slow-motion capabilities and rolling shutter, but retains a crop factor when recording in 4K, and does not include C-log. Its ergonomics are also a point of criticism for some."
+    ]
    }
   },
   {
@@ -308909,8 +308850,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "Introduced in 2008, the 5D Mark II quickly became ubiquitous in low-budget filmmaking, allowing for filmic depth of field and low-light performance previously unaffordable to most. It also paved the way for the use of still lenses in film production, and popularized the EF mount on many digital cinema cameras. Criticisms include compression quality (including issues such as low bitrate and line-skipping), poor audio, and difficult ergonomics."
+    ]
    }
   },
   {
@@ -309047,8 +308987,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The 5D Mark III offers the same full-frame sensor performance as the Mark II, and includes improvements such as manual audio control, reduced rolling shutter, and improved compression options. Like its predecessor, its primary shortcomings are generally seen to be ergonomics and audio."
+    ]
    }
   },
   {
@@ -309226,8 +309165,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The 5D Mark IV offers the same full-frame sensor performance as the Mark III, along with 4K recording, C-log gamma, and improved autofocus. It is criticized for employing a crop mode when shooting 4K, along with more general limitations when using a DSLR, such as difficult ergonomics and audio."
+    ]
    }
   },
   {
@@ -309363,8 +309301,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The 6D is a lower-end alternative to the popular 5D. It features full-frame sensor performance, intra-frame compression options, and most other features of the 5D Mark III, albeit without a headphone jack and the improved moiré reduction. Like other Canon DSLRs, its primary shortcomings are generally seen to be ergonomics, compression, and audio."
+    ]
    }
   },
   {
@@ -309471,8 +309408,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The 7D is a Super35-sensor alternative to the popular 5D Mark II. It generally improves the video usage of the 5D with a dedicated photo/video switch and recording button. Like other Canon DSLRs, its primary shortcomings are generally seen to be ergonomics, compression, and audio."
+    ]
    }
   },
   {
@@ -309690,8 +309626,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The R is Canon’s first full-frame mirrorless camera. It features improved video compression, Dual-Pixel autofocus, and a new lens mount that allows for better lens design. Its primary limitation is a significant crop factor when shooting 4K. Like other mirrorless cameras, its small size and light weight are advantageous when needed, but also a point of criticism for some in terms of ergonomics."
+    ]
    }
   },
   {
@@ -309989,8 +309924,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "An alternative to the R5, the R6 includes the same stabilization and autofocus improvements, as well as minimal crop factor in video mode, but omits 8K raw and 4K 120p recording. It also only supports IPB recording (except in time-lapse mode), compared to the R5 which supports both IPB and All-I. Like other mirrorless cameras, its small size and light weight are advantageous when needed, but also a point of criticism for some in terms of ergonomics. It presents additional recording limitations due to overheating when shooting 4K."
+    ]
    }
   },
   {
@@ -310149,8 +310083,7 @@
     "audio": [
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C300 is designed to overcome the usability and recording quality limitations of using a DSLR for video. Its image and color science are well regarded, in addition to its small form factor. Poor slow motion capability and lack of 4K recording are seen as its primary limitations. "
+    ]
    }
   },
   {
@@ -310322,8 +310255,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C200 is positioned between the C100 and the C300, with features and limitations from both. Its most notable aspect is its two extremes of recording quality, offering both 8-bit MP4/XF-AVC and 12-bit Canon Raw Light. It retains the well-known form factor and color science from other Cinema EOS cameras, along with continuous autofocus and slow motion up to 120p (in HD) or 60p (in 4K)."
+    ]
    }
   },
   {
@@ -310549,8 +310481,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C100 Mk. II includes a number of improvements to the C100, most notably the ability to continuously autofocus while recording video, faster frame rates up to 60p, and an improved EVF. However, like its predecessor, it is limited to HD-only resolutions and offers only AVCHD when recording internally."
+    ]
    }
   },
   {
@@ -310662,8 +310593,7 @@
      "Internal Mic (with handle)",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C100 is designed as the \"little brother\" of the C300, utilizing the same sensor in a slightly less capable package. Like the C300, its image and color science are well regarded, in addition to its small form factor. Its primary shortcoming is seen as internal AVCHD recording (compared to Canon XF in the C300). It is also limited by a lack of slow motion and 4K recording."
+    ]
    }
   },
   {
@@ -310980,8 +310910,7 @@
     "audio": [
      "Internal Mic",
      "USB-C (1)"
-    ],
-    "about": "The iPhone 15 Pro adds a number of filmmaking features, including support for external SSD recording, Apple log, and 4K60p ProRes. The Max model includes a 120mm telephoto lens, compared to 77mm on the standard Pro."
+    ]
    }
   },
   {
@@ -311298,8 +311227,7 @@
     "audio": [
      "USB-C (1)",
      "Internal Mic"
-    ],
-    "about": "The iPhone 15 Pro adds a number of filmmaking features, including support for external SSD recording, Apple log, and 4K60p ProRes. The standard Pro model includes a 77mm telephoto lens, compared to 120mm on the Pro Max.\n\n4K60p ProRes requires an external SSD."
+    ]
    }
   },
   {
@@ -311768,8 +311696,7 @@
     ],
     "audio": [
      "None"
-    ],
-    "about": "A light and compact camera designed to simplify complex high-speed workflows. It records directly to internal storage, compared to the more common method of recording to a temporary cache that must be offloaded to storage between takes. The disadvantage of this approach is a lack of external media card support, as no media card is fast enough to handle the write speeds.\n\nLimitations include poor dynamic range, low native ISO, noise and compression artifacts when shooting 2K, and a proprietary codec that must be converted before importing to editing programs."
+    ]
    }
   },
   {
@@ -311825,8 +311752,7 @@
     "outputs": [],
     "audio": [
      "Placeholder"
-    ],
-    "about": "A light and compact camera designed to simplify complex high-speed workflows. It records ProRes directly to internal storage, compared to the more common method of recording to a temporary cache that must be offloaded to storage between takes. The disadvantage of this approach is a lack of external media card support, as no media card is fast enough to handle the write speeds.\n\nIt is also criticized for lacking a log image profile and higher quality ProRes options, along with a low dynamic range.\n\nThe 2.5K model shares most features of the 5K model, but its lower resolutions allow for even higher frame rates."
+    ]
    }
   },
   {
@@ -312476,8 +312402,7 @@
     ],
     "audio": [
      "None"
-    ],
-    "about": "A light and compact camera designed to simplify complex high-speed workflows. It records ProRes directly to internal or external SSD, compared to the more common method of recording to a temporary cache that must be offloaded to storage between takes. The external SSD option requires an Ember Media Expander.\n\nIt is also criticized for lacking a log image profile and higher quality ProRes options, along with a low dynamic range.\n\nWhile initially produced with a Sony E-mount, they are now offered only in Canon EF and Arri PL."
+    ]
    }
   },
   {
@@ -315717,8 +315642,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The Edge is more integrated than its predecessors, with electronic ND and wireless connectivity built in. It still remains modular and lightweight, which is ideal for use with gimbals or steadicam. It features the KineMount for easily adapting PL, EF, or E-mount lenses and uses NVMe drives for media; Kinefinity offers rugged first-party options with USB-C ports built in."
+    ]
    }
   },
   {
@@ -315938,8 +315862,7 @@
     "audio": [
      "Lightning (1)",
      "Internal Mic"
-    ],
-    "about": "The iPhone 12 Pro adds Dolby Vision HDR recording, and increases the aperture of the wide lens from f/1.8 to f/1.6. The Pro Max also upgrades the telephoto lens to a 65mm, compared to 52mm on the Pro. Despite the large ecosystem of third-party apps and accessories, many obvious limitations still exist for filmmaking, including the small sensor size and inability to accept professional lenses natively."
+    ]
    }
   },
   {
@@ -316455,8 +316378,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "The Hero 11 Black adds higher frame rates, 10-bit recording, and improved stabilization. It also utilizes a larger, 8:7 sensor allowing for both 16:9 and 9:16 extractions without quality loss. Like its predecessors, its primary limitations are its small sensor and its fixed, wide-angle lens; as a result, third-party services to attach cinema lenses have become available. "
+    ]
    }
   },
   {
@@ -316652,8 +316574,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The X-H1 sits between the X-T2 and X-T3. It lacks 10-bit recording and a headphone jack, however it features in-body stabilization, which neither of the other two models offer. Like other mirrorless cameras, its small size and light weight are advantageous when needed, but also a point of criticism for some in terms of ergonomics."
+    ]
    }
   },
   {
@@ -316827,8 +316748,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1, with adapter)"
-    ],
-    "about": "Long known for high-quality lenses and film cameras, the SL is Leica’s first full-frame mirrorless digital camera. It offers robust build quality and a high-resolution viewfinder, however its video quality is limited in dynamic range and low-light performance. Its ergonomics are also a point of criticism for some, as with other cameras of its size."
+    ]
    }
   },
   {
@@ -342175,8 +342095,7 @@
     "audio": [
      "3-pin XLR (2)*",
      "Internal Mic"
-    ],
-    "about": "The Panavision DXL is a heavily modified version of the Red Weapon (Dragon VV), with a new color science designed by Light Iron, and a number of operator-friendly improvements like side LCD menus and additional physical controls, outputs, and mounting points. It is only available as a rental."
+    ]
    }
   },
   {
@@ -342331,8 +342250,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The Phantom Flex is a specialized slow motion camera, capable of up to 2570 fps in HD (higher speeds are available as the resolution is decreased). It records to internal flash memory, which is then copied to external storage when a take is chosen."
+    ]
    }
   },
   {
@@ -342486,8 +342404,7 @@
     ],
     "audio": [
      "12-pin Fischer (1)"
-    ],
-    "about": "The Phantom Flex 4K is a specialized slow motion camera, capable of up to 2000 fps. It features numerous improvements to the original Flex, including the ability to shoot standard frame rates with audio, ProRes recording, and increased dynamic range. It records to internal flash memory, which is then copied to external storage when a take is chosen. A global shutter option was added in 2017, although enabling it reduces the dynamic range."
+    ]
    }
   },
   {
@@ -342619,8 +342536,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The Phantom Veo 4K-PL is a specialized slow motion camera. It features a more compact and lightweight design than the Flex series, and uses standard CFast 2.0 cards, simplifying the workflow of previous Phantom cameras that used either internal memory or proprietary removable media. The sensor can also be switched between rolling and global shutter modes."
+    ]
    }
   },
   {
@@ -342751,8 +342667,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The Phantom Veo 340 and 640 are specialized slow motion cameras. They features a more compact and lightweight design than the Flex series, and use standard CFast 2.0 cards, simplifying the workflow of previous Phantom cameras that used either internal memory or proprietary removable media. The difference in models is frame rate capability—the 640 supports up to 2800 fps at 1080p, whereas the 340 supports 1500 fps."
+    ]
    }
   },
   {
@@ -342978,8 +342893,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The fp is the smallest and lightest pocketable full frame on the market, according to Sigma. It is also one of the smallest cameras to offer raw recording internally, and includes video-centric features like waveform monitoring and custom gamma curve control. It can even be used as a director’s viewfinder, with built-in simulators for Arri and Red cameras.\n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -345057,8 +344971,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "5-pin Lemo (1)"
-    ],
-    "about": "Compact but capable, the E2 can record ProRes at up to 120p or H.265 at up to 240p, in a body less than 4 inches square. It also offers live preview and control via ethernet, and a wide dynamic range mode for up to 16 stops. Its small and lightweight body is advantageous, but often requires extra rigging and accessories for practical and ergonomic reasons. Resolution quality is reduced at 240p. \n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -345169,8 +345082,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The Phantom Miro is a specialized slow motion camera, capable of up to 1540 fps. It features a more compact and lightweight design than the Flex series, and uses removable flash memory, simplifying the workflow of previous Phantom cameras. Unlike the Flex series, it lacks a Super35 sensor, 4K support, and the higher dynamic range of the Flex 4K."
+    ]
    }
   },
   {
@@ -345259,8 +345171,7 @@
     ],
     "audio": [
      "3-pin XLR (2)"
-    ],
-    "about": "The Digital Bolex was designed to emulate 16mm film cameras; its unique body design features a pistol grip, and its color science and global-shutter sensor make for a remarkably film-like image. It is criticized for low-light performance and lack of slow-motion frame rates. A monochrome-only model was released in 2014."
+    ]
    }
   },
   {
@@ -345467,8 +345378,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The AF100 is designed to overcome the limitations of DSLR filmmaking, combining the form factor of a professional camcorder with a larger sensor (though still smaller than Super35 or Full Frame). Its criticisms include AVCHD compression and a lack of 4K recording capability."
+    ]
    }
   },
   {
@@ -345681,8 +345591,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The GH4 is a mirrorless stills camera that offers a wide array of video features and recording options, making it among the most capable in the DSLR range. It is sometimes criticized for its MFT sensor, resulting in a higher crop factor and less shallow depth of field. Its compact size, while advantageous when needed, can also make for difficult ergonomics without the use of a rig."
+    ]
    }
   },
   {
@@ -345832,8 +345741,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The XF100/105 share the design of the XF300, offering a compact body with a fixed lens and a 1/3” sensor, but with a decreased zoom range. The small sensor is advantageous to those looking for increased depth of field, making it easier to focus at the expense of a more “filmic” look and reduced low-light performance (compared to large-sensor cameras). The 105 model adds genlock and SDI ports."
+    ]
    }
   },
   {
@@ -345987,8 +345895,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The XF300/305 adds the Canon XF format to a traditional camcorder design, offering a compact body with a fixed lens and a 1/3” sensor. The small sensor is advantageous to those looking for increased depth of field, making it easier to focus at the expense of a more “filmic” look and reduced low-light performance (compared to large-sensor cameras). The 305 model adds genlock and SDI ports."
+    ]
    }
   },
   {
@@ -346932,8 +346839,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The R5 significantly upgrades the video capability of the R series with features like 8K internal raw recording, new stabilization and autofocus technology, and no crop factor in video mode. Like other mirrorless cameras, its small size and light weight are advantageous when needed, but also a point of criticism for some in terms of ergonomics. It also presents recording limitations due to overheating when shooting 4K or 8K. Raw recording is only available in 8K. \n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -347013,8 +346919,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The SR series has a small form factor and a multidirectional viewfinder. The SR1 and SR2 shoot standard 16mm but can be converted to Super16. \n\nThe standard versions are capable of 75 fps, while the high-speed models can do 150 fps.\n\nThe SR2 is quieter than the SR1."
+    ]
    }
   },
   {
@@ -347093,8 +346998,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The SR series has a small form factor and a multidirectional viewfinder.\n\nThe standard version is capable of 75 fps, while the high-speed model can do 150 fps."
+    ]
    }
   },
   {
@@ -347174,8 +347078,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The XTR Prod features quiet operation, high frame rates and low power consumption. Like most Aaton cameras, it’s well known for balance and ergonomics, often referred to as a “cat on shoulder” feel."
+    ]
    }
   },
   {
@@ -347254,8 +347157,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "A Swiss-made 16mm camera often found in film schools. Various models were produced from 1933-1980; most are entirely mechanical and spring-wound, while later models include electronics and can use batteries.\n\nDue to noise and a lack of crystal sync, it is not suitable for sync sound productions."
+    ]
    }
   },
   {
@@ -347323,8 +347225,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "Small and lightweight, the A-Minima was one of the first cameras built only for Super16. It requires 200’ rolls of film stock. Like most Aaton cameras, it’s well known for balance and ergonomics, often referred to as a “cat on shoulder” feel.\n\nAt 29dB, some may find it too loud for sync-sound productions."
+    ]
    }
   },
   {
@@ -347425,8 +347326,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Arricam ST (Studio) and LT (Lightweight) are Arri’s flagship sync-sound film cameras, and the most common still in use. Both feature new mechanics that maximize image steadiness and quiet. They also support Arri’s Lens Data System. \n\nThe ST model accommodates two magazine positions, whereas the LT is optimized for lightweight handheld/Steadicam use."
+    ]
    }
   },
   {
@@ -347516,8 +347416,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Arriflex 235 is an MOS 35mm camera, with most of the features of the 435 in a body roughly half the size and weight."
+    ]
    }
   },
   {
@@ -347607,8 +347506,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Arriflex 435 is Arri’s flagship MOS 35mm camera, and the most common one still in use. It offers an electronically adjustable shutter and frame rates up to 150 fps.\n\nAn “advanced” model was introduced in 2001, which included a faster frame rates and support for Arri Lens Data System. It was followed by an “Xtreme” model in 2004, featuring faster ramp speeds and other improvements."
+    ]
    }
   },
   {
@@ -347709,8 +347607,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Arricam ST (Studio) and LT (Lightweight) are Arri’s flagship sync-sound film cameras, and the most common still in use. Both feature new mechanics that maximize image steadiness and quiet. They also support Arri’s Lens Data System. \n\nThe ST model accommodates two magazine positions, whereas the LT is optimized for lightweight handheld/Steadicam use."
+    ]
    }
   },
   {
@@ -347790,8 +347687,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Penelope was designed specifically for Super35 and is easily switchable between 3-perf and 2-perf. Like most Aaton cameras, it’s well known for balance and ergonomics, often referred to as a “cat on shoulder” feel."
+    ]
    }
   },
   {
@@ -347859,8 +347755,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Arriflex 765 is Arri’s 65mm film camera, designed to match the ergonomics of their Super 35 cameras as closely as possible. It includes an electronic control system and frame rates up to 100 fps."
+    ]
    }
   },
   {
@@ -348139,8 +348034,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The GH5, like the GH4, is among the most capable cameras for video in the DSLR/mirrorless range. It retains the same body, while adding in-body stabilization, new recording formats (including 10-bit and 4K) and more."
+    ]
    }
   },
   {
@@ -348208,8 +348102,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "Panavision’s sync‑sound 65 mm film camera, compatible with 65mm Panavision lenses like the Sphero, Super70, Ultra Panatar, Ultra Panavision, Ultra Vista, 65 Vintage and System 65. Its magazines can be top-mounted to minimize camera length or rear-mounted to minimize height.\n\nA High Speed version also exists that can record up to 60 fps."
+    ]
    }
   },
   {
@@ -348277,8 +348170,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Arriflex 416 is Arri’s flagship Super16 camera. It offers a redesigned viewfinder, an electronic control system, and compatibility with the Arriflex 435 system of accessories.\n\nThe Standard and Plus versions are capable of 75 fps, while the Plus HS can do 150 fps. The Plus versions also offer integrated accessory electronics and radio for wireless remote control."
+    ]
    }
   },
   {
@@ -348379,8 +348271,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "A lighter version of the Moviecam Compact, with most of the same features and supported accessories. A Mark 2 version was introduced in 2004 with 3-perf operation."
+    ]
    }
   },
   {
@@ -348470,8 +348361,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Moviecam Compact is known for robust build quality, intuitive controls, and motion control integration. A Mark 2 version was introduced in 2004 with an updated drive system."
+    ]
    }
   },
   {
@@ -348572,8 +348462,7 @@
     "outputs": [],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Millennium XL2 is the most common Panavision film camera still in use today. A lightweight sync-sound camera, it converts from studio mode to handheld or Steadicam mode, with top-mounted or rear-mounted magazine configurations."
+    ]
    }
   },
   {
@@ -348642,8 +348531,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The Canon 1014 XL-S is among the most widely used Super8 cameras. It comes with a fixed 6.5-65mm F1.4 lens."
+    ]
    }
   },
   {
@@ -348712,8 +348600,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The Beaulieu 4008 is known for its low weight, robust build quality, high frame rates and interchangeable lens mount (most Super8 cameras have a fixed lens)."
+    ]
    }
   },
   {
@@ -349066,8 +348953,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "Designed to impove upon and address criticisms of the original C300, the Mk. II features a new sensor with wide dynamic range, internal 4K recording in the new XF-AVC codec, and continuous autofocus capability. It also offers slow-motion recording up to 120p, though only in cropped HD/2K resolution.\n\nBlackmagic Raw recording is possible with an external recorder."
+    ]
    }
   },
   {
@@ -349304,8 +349190,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C500 is designed as the \"big brother\" of the C300, utilizing the same sensor in a more capable package. Like the C300, its image and color science are well regarded, in addition to its small form factor. Its primary benefit over the C300 is 4K raw recording, though this requires an external recorder."
+    ]
    }
   },
   {
@@ -350021,8 +349906,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C700 FF adds a full-frame sensor to the C700. The C700 is Canon’s first cinema camera to adopt a shoulder-mount form factor, and includes operator-friendly improvements like a side LCD menu and an EVF. It records XF-AVC, ProRes, and raw (over SDI, or the dockable Codex recorder for higher frame rates)."
+    ]
    }
   },
   {
@@ -350133,8 +350017,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The Varicam Pure incorporates a Codex raw recorder into the Varicam 35, reducing the size of the camera and the need for extra components when shooting raw. It retains the same features as the Varicam 35, including a Super35 sensor, high dynamic range, and a “dual ISO” system allowing for low-noise capture in both regular and low-light. The only difference is in recording formats; the Varicam Pure offers only raw."
+    ]
    }
   },
   {
@@ -350524,8 +350407,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The S1H is Panasonic’s first full-frame mirrorless camera designed specifically for filmmaking. It features a cooling system to mitigate overheating, a dual image stabilizer (when combined with a capable lens), and dual native ISO. It is criticized by some for poor autofocus and rolling shutter. \n\nProRes Raw and Blackmagic Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -375892,8 +375774,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "The Monstro sensor offers resolutions up to 8K, and its large size approximates the VistaVision film format. \n\nThe DSMC2 system uses a modular, lightweight body design, and continues the company's focus on high-resolution recording. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K.\n\nThe DSMC2 Monstro was previously branded as the Weapon Monstro VV."
+    ]
    }
   },
   {
@@ -401254,8 +401135,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "Dragon VV is a sensor upgrade to the Red Weapon, offering resolutions up to 8K and a large sensor size approximating the VistaVision film format.\n\nThe Red Weapon introduces a modular, lightweight body design, and continues the company's focus on high-resolution recording. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -427870,8 +427750,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "Helium is a sensor upgrade to the Red Epic, offering resolutions up to 8K and improved low-light performance.\n\nThe Epic-W uses the same modular, lightweight body design introduced with the Weapon, and continues the company's focus on high-resolution recording. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -443717,8 +443596,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "The Red Weapon introduces a modular, lightweight body design, and continues the company's focus on high-resolution recording, using the Dragon sensor with improved dynamic range and low-light performance. It was released in both Magnesium and Carbon Fiber models. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -461354,8 +461232,7 @@
      "3-pin XLR (1)*",
      "AES (1)*",
      "3.5mm (2)"
-    ],
-    "about": "Dragon is a sensor upgrade to the Red Epic, offering resolutions up to 6K, higher dynamic range, and improved low-light performance.\n\nThe Epic continues the company's focus on high-resolution recording, along with new color science, high frame-rates, and a modular body design that allows for high customization. Like previous Red cameras, it records to a proprietary raw format."
+    ]
    }
   },
   {
@@ -475965,8 +475842,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "The Gemini sensor offers resolutions up to 5K with a Super35 field of view, and capable low-light performance via a dual native ISO system.\n\nThe DSMC2 system uses a modular, lightweight body design, and continues the company's focus on high-resolution recording. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K.\n\nThe DSMC2 Gemini was previously branded as the Epic-W Gemini."
+    ]
    }
   },
   {
@@ -491812,8 +491688,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "The Red Scarlet-W, which shares a body design with the Red Weapon, includes the same Dragon sensor with high dynamic range and low-light performance, but comes with a lighter body with higher frame capability. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -497712,8 +497587,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "The Red Raven is designed as an entry-level option with a Canon EF-mount. It offers the same body as the Weapon, Epic-W and Scarlet-W, and includes the Dragon sensor at up to 4.5K. Like previous Red cameras, it records to a proprietary raw format."
+    ]
    }
   },
   {
@@ -523061,8 +522935,7 @@
     "audio": [
      "Internal Mic",
      "5-Pin XLR (1)"
-    ],
-    "about": "The Monstro sensor offers resolutions up to 8K and a large size approximating the VistaVision film format. \n\nRanger is an integrated, shoulder-mount camera with the same sensor and performance options as the DSMC2 line. While the DSMC2 focuses on modularity, the Ranger is an all-in-one design with I/O, power distribution and battery plate built in. Like all Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -549665,8 +549538,7 @@
     "audio": [
      "Internal Mic",
      "5-Pin XLR (1)"
-    ],
-    "about": "The Helium sensor offers resolutions up to 8K. \n\nRanger is an integrated, shoulder-mount camera system with the same sensor and performance options as the DSMC2 line. While the DSMC2 focuses on modularity, the Ranger is an all-in-one design with I/O, power distribution and battery plate built in. Like all Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -576287,8 +576159,7 @@
      "Internal Mic",
      "3.5mm (1)*",
      "XLR (2)**"
-    ],
-    "about": "The Helium sensor offers resolutions up to 8K. \n\nThe DSMC2 uses a modular, lightweight body design, and continues the company's focus on high-resolution recording. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K.\n\nThe DSMC2 Helium was previously branded as the Weapon Helium."
+    ]
    }
   },
   {
@@ -602892,8 +602763,7 @@
     "audio": [
      "5-Pin XLR (1)",
      "Internal Mic"
-    ],
-    "about": "The Gemini sensor offers resolutions up to 5K with a Super35 field of view, and capable low-light performance via a dual native ISO system.\n\nRanger is an integrated, shoulder-mount camera system with the same sensor and performance options as the DSMC2 line. While the DSMC2 focuses on modularity, the Ranger is an all-in-one design with I/O, power distribution and battery plate built in. Like all Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -620736,8 +620606,7 @@
      "XLR (2)**",
      "3.5mm (1)*",
      "Internal Mic"
-    ],
-    "about": "The Dragon-X sensor offers resolutions up to 6K with a Super35 field of view. It shares the same recording specs with the DSMC2 Gemini without the low-light performance capability.\n\nThe DSMC2 system uses a modular, lightweight body design, and continues the company's focus on high-resolution recording. Like previous Red cameras, it primarily records to a proprietary raw format, but also offers ProRes/DNxHD recording at up to 4K."
+    ]
    }
   },
   {
@@ -621819,8 +621688,7 @@
     "audio": [
      "3.5mm (1)",
      "Internal Mic"
-    ],
-    "about": "Komodo is Red’s most compact and lightweight camera, featuring a global shutter and DCT-based Redcode recording options. It also comes with an improved menu interface and is compatible with more common accessories, including CFast cards and Canon batteries. While it has no internal ND, it supports Red’s PL-to-RF adapter with electronic ND."
+    ]
    }
   },
   {
@@ -628382,8 +628250,7 @@
     "audio": [
      "Internal Mic",
      "5-pin Dual-Channel Audio Port"
-    ],
-    "about": "The first in Red’s DSMC3 lineup, Raptor features a lightweight and compact body, a side LCD control panel, a Canon RF mount, and support for the more widely available CFexpress standard. It also includes a new sensor with reduced rolling shutter and phase-detection autofocus. Most criticism centers around the lack of internal ND."
+    ]
    }
   },
   {
@@ -634948,8 +634815,7 @@
     "audio": [
      "5-pin Dual-Channel Audio Port",
      "Internal Mic"
-    ],
-    "about": "The V-Raptor XL is an integrated, all-in-one camera with the same sensor and performance options as the Raptor in a larger, more capable body. Upgrades include electronic ND, interchangeable lens mount, increased I/O ports, and a battery plate built in.\n\nDSMC2 lens mounts (e.g. Leica and Nikon) are compatible but do not support electronic communication."
+    ]
    }
   },
   {
@@ -640907,8 +640773,7 @@
     "audio": [
      "5-pin Dual-Channel Audio Port",
      "Internal Mic"
-    ],
-    "about": "The S35 version of the Raptor comes with the same features as the VV model, including a lightweight and compact body, a side LCD control panel, a Canon RF mount, and support for the CFexpress standard. It also has the same limitations, including a lack of internal ND. The sensor size is closer to standard S35 compared to older Red cameras, to allow for greater lens compatibility."
+    ]
    }
   },
   {
@@ -646869,8 +646734,7 @@
     "audio": [
      "Internal Mic",
      "5-pin Dual-Channel Audio Port"
-    ],
-    "about": "The V-Raptor XL S35 is an integrated, all-in-one camera with the same sensor and performance options as the Raptor S35 in a larger, more capable body. Upgrades include electronic ND, interchangeable lens mount, increased I/O ports, and a battery plate built in. The sensor size is closer to standard S35 compared to older Red cameras, to allow for greater lens compatibility.\n\nDSMC2 lens mounts (e.g. Leica and Nikon) are compatible but do not support electronic communication."
+    ]
    }
   },
   {
@@ -653435,8 +653299,7 @@
     "audio": [
      "Internal Mic",
      "5-pin Dual-Channel Audio Port"
-    ],
-    "about": "The V-Raptor XL is an integrated, all-in-one camera with the same sensor and performance options as the Raptor in a larger, more capable body. Upgrades include electronic ND, interchangeable lens mount, increased I/O ports, and a battery plate built in.\n\nThe [X] model adds a global shutter and various features such as multi-frame recording for virtual environments, higher audio quality and improved autofocus. It also includes Extended Highlights, which increases dynamic range up to 20 stops, though this doubles file sizes and halves the maximum frame rate."
+    ]
    }
   },
   {
@@ -678783,8 +678646,7 @@
     "audio": [
      "3-pin XLR (2)*",
      "Internal Mic"
-    ],
-    "about": "The Panavision DXL2 upgrades the original model with Red’s new Monstro sensor, which offers 2/3 stop more dynamic range than the Dragon, and includes a new Light Iron color science. Like the original DXL, the camera is a heavily modified version of the Red Weapon, with a number of operator-friendly improvements like side LCD menus and additional physical controls, outputs, and mounting points. It is only available as a rental."
+    ]
    }
   },
   {
@@ -679324,8 +679186,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "Venice supersedes both the F55 and F65 as the flagship in Sony’s digital cinema line, and is the first in that line to offer a full frame sensor. It also features dual native ISO and an interchangeable sensor that can be detached for specialized shooting. Raw/X-OCN support requires an external recorder, and slow motion requires the CBKZ-3610 license."
+    ]
    }
   },
   {
@@ -679562,8 +679423,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The FX9 brings full-frame recording to Sony’s midrange camera line. It offers dual native ISO, new picture profiles with more filmic color science, fast autofocus, and stabilization metadata recording. It also features a 6K sensor, however recording is limited to 4K and HD. \n\nProRes Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -679684,8 +679544,7 @@
     ],
     "audio": [
      "XLR (2)*"
-    ],
-    "about": "The F65 is seen as the spiritual successor to the F35, Sony’s previous flagship digital cinema camera. It focuses on high-end workflows, capturing raw 8K footage which can be downsampled to clean 4K when debayered; however, this also results in very large file sizes which can be difficult to manage. The F65 also includes a mechanical shutter that more closely approximates the look of film."
+    ]
    }
   },
   {
@@ -679954,8 +679813,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The FS7 is designed as an accessible, ergonomic alternative to Sony’s high end F5/F55, with many of the same features, including high dynamic range, S-log gamma, and 4K XAVC recording. It also features the more common E mount, and continuous slow motion capability up to 240p. \n\nProRes Raw and Sony Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -680228,8 +680086,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The FS7 II adds an electronic variable ND filter, locking lens mount, and other minor improvements to the FS7. \n\nThe FS7 is designed as an accessible, ergonomic alternative to Sony’s high end F5/F55, with many of the same features including high dynamic range, S-log gamma, and 4K XAVC recording. It also features the more common E mount, and continuous slow motion capability up to 240p. \n\nProRes Raw and Sony Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -680493,8 +680350,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The Z450 and Z750 combine the functions and ergonomics of a traditional ENG camera with high-end recording options including 10-bit, 4:2:2, and S-Log3. While they share most of the same features, the Z750 uses three CMOS sensors and a global shutter (compared to the single-sensor, rolling shutter Z450), and introduces the XAVC-L 200 codec, which offers the low file sizes of XAVC-L with the high bit depth and chroma sampling of XAVC-I. It also captures higher frame rates (120p compared to 60p) and requires more power (41W compared to 24W)."
+    ]
    }
   },
   {
@@ -680793,8 +680649,7 @@
     "audio": [
      "3-pin XLR (2)",
      "5-pin XLR (1)"
-    ],
-    "about": "The Z450 and Z750 combine the functions and ergonomics of a traditional ENG camera with high-end recording options including 10-bit, 4:2:2, and S-Log3. While they share most of the same features, the Z750 uses three CMOS sensors and a global shutter (compared to the single-sensor, rolling shutter Z450), and introduces the XAVC-L 200 codec, which offers the low file sizes of XAVC-L with the high bit depth and chroma sampling of XAVC-I. "
+    ]
    }
   },
   {
@@ -680882,8 +680737,7 @@
      "XLR (2)**",
      "3.5mm (1)*",
      "Internal Mic"
-    ],
-    "about": "The F5500 brings a cinematic look to live production, with a Super35 sensor and PL mount. As a live camera, it offers no internal recording."
+    ]
    }
   },
   {
@@ -681846,8 +681700,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The Ursa Mini incorporates most of the larger Ursa's features in a smaller, lighter, and more ergonomic form factor. The 4.6K model features a new sensor that offers a filmic, high dynamic range image, with improved low-light performance and high frame rates."
+    ]
    }
   },
   {
@@ -683111,8 +682964,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The Ursa Mini Pro offers the same filmic, high dynamic range image as the Ursa Mini 4.6K, in a revised body with accessible ENG-style controls. It also includes internal ND filters, an LCD status screen, and an interchangeable lens mount, and it supports SD cards in addition to CFast."
+    ]
    }
   },
   {
@@ -684383,8 +684235,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "An incremental update to the Ursa Mini Pro, the G2 uses the same body design and offers the same filmic, high dynamic range image. An updated sensor features increased frame rates and reduced rolling shutter, and a USB-C port allows for external SSD recording. "
+    ]
    }
   },
   {
@@ -684694,8 +684545,7 @@
     ],
     "audio": [
      "3-pin XLR (2)"
-    ],
-    "about": "AJA’s first and only cinema camera, the Cion features an ergonomic shoulder-mount design, global shutter, and ProRes recoding (or AJA Raw with an external recorder). Its primary shortcoming is poor low-light performance."
+    ]
    }
   },
   {
@@ -684802,8 +684652,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The T4i and T5i are entry-level DSLRs with similar features to Canon's higher-end offerings, but in generally less capable packages. Like other Canon DSLRs, they are regarded for their low-light performance and color science, and criticized for poor video compression, audio quality, and ergonomics—though unlike some higher-end Canon DSLRs, the T4i/T5i does include a flip-out screen."
+    ]
    }
   },
   {
@@ -685281,8 +685130,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The Mark III features a new sensor with Dual Gain Output—which results in a wide, clean dynamic range—along with internal raw recording. It also shares the same body as the C500 Mark II, including electronic image stabilization, interchangeable lens mounts, and optional expansion units, but requires only half the power draw. DGO is only available up to 60p in S35 mode, or up to 112p in S16 mode."
+    ]
    }
   },
   {
@@ -685890,8 +685738,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C500 II brings full-frame recording to Canon’s compact cinema line, and is also the first to offer internal raw recording. It shares the same body as the C300 Mark III, including electronic image stabilization, interchangeable lens mounts, and optional expansion units, but requires roughly double the power draw."
+    ]
    }
   },
   {
@@ -686510,8 +686357,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The C700 is Canon’s first cinema camera to adopt a shoulder-mount form factor, and includes operator-friendly improvements like a side LCD menu and an EVF. It records XF-AVC, ProRes, and raw (over SDI, or the dockable Codex recorder for higher frame rates). It comes in both rolling shutter and global shutter models."
+    ]
    }
   },
   {
@@ -686905,8 +686751,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The Varicam 35 is Panasonic’s first true digital cinema camera, offering a Super35 sensor, high dynamic range, and 4K recording with high-quality AVC-Intra compression. It also features a modular body design, and a “dual ISO” system allowing for low-noise capture in both regular and low light. \n\nV-Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -687320,8 +687165,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The Varicam LT is a smaller, lighter version of the Varicam 35, with the same sensor, high dynamic range, and 4K AVC-Intra recording, but without internal raw capability. It also features a modular body design, a “dual ISO” system allowing for low-noise capture in both regular and low-light, and slow motion up to 240p. \n\nV-Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -687636,8 +687480,7 @@
     "audio": [
      "Internal Mic",
      "3-pin XLR (2)"
-    ],
-    "about": "The EVA-1 is positioned between Panasonic’s mirrorless series (i.e. the GH5) and Varicam series. It incorporates many features of the Varicam, such as high dynamic range, dual native ISO, and slow motion up to 240p, in a smaller and lighter package. \n\nV-Raw, ProRes Raw and Blackmagic Raw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -687955,8 +687798,7 @@
     ],
     "audio": [
      "XLR (2)"
-    ],
-    "about": "The F55, which shares a body design with the F5, utilizes the same sensor in a more capable package that features internal 4K recording and a global shutter. Like the F5, high dynamic range, flexible slow motion, and 4K raw recording are also among its benefits. ProRes/DNxHD recording requires an additional hardware upgrade, and raw support requires an external recorder."
+    ]
    }
   },
   {
@@ -688274,8 +688116,7 @@
     ],
     "audio": [
      "XLR (2)"
-    ],
-    "about": "The F5 is designed as the latest in Sony's line of Super35 digital cameras. Its high dynamic range, flexible slow motion and 4K raw recording are among its benefits (though 4K raw requires an external recorder). ProRes/DNxHD recording also requires an additional hardware upgrade, and raw support requires an external recorder."
+    ]
    }
   },
   {
@@ -688487,8 +688328,7 @@
      "Internal Mic",
      "3.5mm (1)",
      "XLR (2)"
-    ],
-    "about": "The XF200/205 builds on the design of the 100 and 300, offering a compact body with a fixed lens and a 1/3” sensor, but with an increased zoom range. The small sensor is advantageous to those looking for increased depth of field, making it easier to focus at the expense of a more “filmic” look and reduced low-light performance (compared to large-sensor cameras). The 205 model adds genlock and SDI ports."
+    ]
    }
   },
   {
@@ -688590,8 +688430,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The Mavic Mini is one of DJI’s smallest drones. Its light weight is below the threshold for many government restrictions, including FAA registration in the US, but its capabilities are limited by a low bitrate, a lack of 4K, no manual adjustment of shutter speed and white balance, fewer intelligent flight modes, no obstacle avoidance sensors, and Wi-Fi rather than OcuSync. The camera module uses a 24mm lens."
+    ]
    }
   },
   {
@@ -688753,8 +688592,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The Mavic Air is a more compact entry in the Mavic series that retains much of the functionality of the Pro models, but has significantly reduced flight time, shorter transmission distance, and Wi-Fi instead of the more robust OcuSync. The camera module uses a 24mm lens."
+    ]
    }
   },
   {
@@ -688927,8 +688765,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The 3rd-generation Phantom drops support for third-party cameras; this allows greater integration between the camera, gimbal, and the drone itself, but means image quality is limited by DJI’s choice of sensor, lens and compression. As such, it is often seen as less ideal than other drone offerings. The Professional model adds better controller range and video transmission."
+    ]
    }
   },
   {
@@ -689217,8 +689054,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The 4th-generation Phantom adds obstacle avoidance, a larger sensor, improved compression options, and intelligent flight modes such as subject tracking. The Professional model adds additional obstacle sensors, while the 2.0 model swaps out the Lightbridge navigation system for the more robust OcuSync system. The camera module uses a 24mm lens."
+    ]
    }
   },
   {
@@ -689497,8 +689333,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "X5S is a camera module with an MFT sensor and interchangeable MFT lens mount. It offers 5.2K Raw and ProRes recording, along with H.264 and H.265.\n\nThe Inspire 2 includes obstacle avoidance and intelligent flight modes, as well as improved flight time, image processing, and video transmission. Like the Inspire 1, it combines the tight integration and user-friendliness of the Phantom series with a high-quality, interchangeable-lens camera module."
+    ]
    }
   },
   {
@@ -689715,8 +689550,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "X4S is a camera module with a 1” sensor and fixed 24mm lens. It records to 4K H.264 and H.265.\n\nThe Inspire 2 includes obstacle avoidance and intelligent flight modes, as well as improved flight time, image processing, and video transmission. Like the Inspire 1, it combines the tight integration and user-friendliness of the Phantom series with a high-quality, interchangeable-lens camera module."
+    ]
    }
   },
   {
@@ -689834,8 +689668,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "X5 is a camera module with an MFT sensor and interchangeable MFT lens mount. It records to H.264.\n\nThe Inspire 1 combines the tight integration and user-friendliness of the Phantom series with a high-quality, interchangeable camera module. It also allows for 360º camera rotation and supports dual operation, allowing separate people to control the aircraft and the camera."
+    ]
    }
   },
   {
@@ -689997,8 +689830,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "X5R is a camera module with an MFT sensor and interchangeable MFT lens mount. It introduces 4K Raw recording for the first time, along with H.264.\n\nThe Inspire 1 combines the tight integration and user-friendliness of the Phantom series with a high-quality, interchangeable camera module. It also allows for 360º camera rotation and supports dual operation, allowing separate people to control the aircraft and the camera."
+    ]
    }
   },
   {
@@ -690199,8 +690031,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "DJI collaborated with Hasselblad on the Mavic 2 Pro, resulting in a larger 1” sensor, 10-bit recording in the H.265 format, and an adjustable iris. It also includes OcuSync 2.0 for video transmission and improved intelligent flight modes. The camera module uses a 28mm lens, with even higher quality available using a 40mm-equivalent sensor crop."
+    ]
    }
   },
   {
@@ -690601,8 +690432,7 @@
     ],
     "audio": [
      "none"
-    ],
-    "about": "The Mavic 3 comes with a larger, MFT-sized sensor, longer flight times, and ProRes recording (on the Cine model). It also includes a secondary telephoto camera, but with lower overall image quality and some feature limitations.\n\nThe “non-cine” standard model does not include ProRes recording or the on-board SSD. The “Classic” model is the same as the standard model but without the telephoto camera."
+    ]
    }
   },
   {
@@ -690916,8 +690746,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Alexa series is widely regarded as the industry standard for digital cinema. Its filmic image, high dynamic range, robust build quality, and simplicity of use frequently make it the choice of Hollywood productions. Raw support requires an external recorder."
+    ]
    }
   },
   {
@@ -691280,8 +691109,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Alexa LF brings large format cinematography to standard Alexa form factor with a larger sensor and a wider LPL lens mount. It also includes a new lens data system (LDS2).\n\nThe Alexa series is widely regarded as the industry standard for digital cinema. Its filmic image, high dynamic range, robust build quality, and simplicity of use frequently make it the choice of Hollywood productions."
+    ]
    }
   },
   {
@@ -691664,8 +691492,7 @@
     ],
     "audio": [
      "5-pin Lemo (1)"
-    ],
-    "about": "The Alexa Mini uses the same sensor as the Alexa inside a compact and lightweight body, allowing it to be used for specialized shots like Steadicam, gimbal, and aerial photography—or simply as a more affordable version of the Alexa.\n\nThe Alexa series is widely regarded as the industry standard for digital cinema. Its filmic image, high dynamic range, robust build quality, and simplicity of use frequently make it the choice of Hollywood productions."
+    ]
    }
   },
   {
@@ -692212,8 +692039,7 @@
     "audio": [
      "Internal Mic",
      "6-pin Lemo (1)"
-    ],
-    "about": "The Alexa Mini LF incorporates nearly all the features of the Alexa LF into the small and lightweight design of the Mini. In addition to the large format sensor, it features improved cooling, a 24V power option, and new Codex Compact Drives, compared to CFast 2.0 in the Super35 Mini.\n\nThe Alexa series is widely regarded as the industry standard for digital cinema. Its filmic image, high dynamic range, robust build quality, and simplicity of use frequently make it the choice of Hollywood productions."
+    ]
    }
   },
   {
@@ -692800,8 +692626,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Alexa SXT adds new features to the Alexa XT, including new recording options up to 4K, improved image processing, and more. An updated model, the SXT-W, adds on-board wireless monitoring capability.\n\nThe Alexa series is widely regarded as the industry standard for digital cinema. Its filmic image, high dynamic range, robust build quality, and simplicity of use frequently make it the choice of Hollywood productions."
+    ]
    }
   },
   {
@@ -693172,8 +692997,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Alexa XT adds new features to the Alexa, including a 4:3 sensor, internal ND filters, SSD recording, and internal raw recording. \\n\\nThe Alexa series is widely regarded as the industry standard for digital cinema. Its filmic image, high dynamic range, robust build quality, and simplicity of use frequently make it the choice of Hollywood productions."
+    ]
    }
   },
   {
@@ -693490,8 +693314,7 @@
     "audio": [
      "5-pin XLR (1)",
      "3-pin XLR (2)"
-    ],
-    "about": "The Amira is designed as an ENG-style sibling to the Alexa, intended primarily for documentary and corporate use. It is known for its filmic image (sharing the same sensor as the Alexa), high dynamic range, robust build quality, and simplicity of use."
+    ]
    }
   },
   {
@@ -693655,8 +693478,7 @@
     ],
     "audio": [
      "XLR (2)"
-    ],
-    "about": "The F3 is designed to overcome the limitations of DSLR filmmaking, combining the form factor of Sony’s popular EX series camcorders with a Super35 sensor. Its criticisms include XDCAM-EX compression and a lack of 4K recording capability."
+    ]
    }
   },
   {
@@ -693830,8 +693652,7 @@
     "audio": [
      "Internal Mic",
      "Lightning (1)"
-    ],
-    "about": "Apple’s 2018 iPhone models feature a larger sensor and improved image processing, which result in less noise and increased dynamic range (though the increased range is limited to 30p). Despite the large ecosystem of third-party apps and accessories, many obvious limitations still exist for filmmaking, including the small sensor size and inability to accept professional lenses natively.\n\nThird-party apps like Filmic Pro offer increased bitrate options, and are required to capture the full dynamic range."
+    ]
    }
   },
   {
@@ -700394,8 +700215,7 @@
     "audio": [
      "5-pin Dual-Channel Audio Port",
      "Internal Mic"
-    ],
-    "about": "The [X] model adds a global shutter and various features such as multi-frame recording for virtual environments, higher audio quality and improved autofocus. It also includes Extended Highlights, which increases dynamic range up to 20 stops, though this doubles file sizes and halves the maximum frame rate."
+    ]
    }
   },
   {
@@ -700904,8 +700724,7 @@
     "outputs": [],
     "audio": [
      "Placeholder"
-    ],
-    "about": "The Inspire 3 uses a full-frame sensor and DJI’s proprietary lens mount. It includes RTK positioning technology for centimeter-level accuracy, an ultra-wide operator camera with night vision, timecode sync, and improved flight time and transmission distance. \n\nCinemaDNG and ProRes Raw require an additional license."
+    ]
    }
   },
   {
@@ -701409,8 +701228,7 @@
     "outputs": [],
     "audio": [
      "none"
-    ],
-    "about": "X7 is a camera module with a Super35 sensor and proprietary DJI lens mount. It offers 6K Raw and 5.2K ProRes recording, along with H.264 and H.265.\n\nThe Inspire 2 includes obstacle avoidance and intelligent flight modes, as well as improved flight time, image processing, and video transmission. Like the Inspire 1, it combines the tight integration and user-friendliness of the Phantom series with a high-quality, interchangeable-lens camera module."
+    ]
    }
   },
   {
@@ -705327,8 +705145,7 @@
     "audio": [
      "XLR (2)",
      "Internal Mic"
-    ],
-    "about": "The Ursa Cine offers a large format sensor with an RGBW pattern, allowing for improved sensitivity and dynamic range, higher frame rates, minimal rolling shutter, and the ability to shoot raw at different resolutions without cropping. It also features an interchangeable lens mount, a side LCD with follow focus readout, WiFi streaming, and a high-speed media module. It includes a Super35 mode, but due to the lack of ProRes recording, this requires shooting at 9K."
+    ]
    }
   },
   {
@@ -706724,8 +706541,7 @@
     "audio": [
      "Internal Mic",
      "XLR (2)"
-    ],
-    "about": "The Ursa Mini Pro 12K introduces a new sensor that uses an RGBW pattern rather than the traditional Bayer. This allows for improved sensitivity and color accuracy, higher frame rates, minimal rolling shutter, and the ability to shoot raw at different resolutions without cropping the sensor. Unlike previous Blackmagic cameras, it does not offer ProRes recording.\n\nAn OLPF version (to reduce moire and IR contamination) was introduced in 2023. Only the OLPF version is Netflix approved."
+    ]
    }
   },
   {
@@ -707045,8 +706861,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The 2024 iPhones add 4K120p recording in ProRes and the 120mm lens to the standard Pro model. Otherwise, they have the same features as the previous year, including external SSD recording and Apple Log.\n\n4K120p ProRes requires an external SSD."
+    ]
    }
   },
   {
@@ -707487,8 +707302,7 @@
     "audio": [
      "Internal Mic",
      "Lightning (1)"
-    ],
-    "about": "The 2025 iPhones add ProRes Raw recording, Apple Log 2, and timecode/genlock support when used with the Blackmagic ProDock. They also replace the 120mm telephoto lens of the previous model with 100mm and 200mm lenses.\n\nProRes 4K120p and ProRes Raw require an external SSD."
+    ]
    }
   },
   {
@@ -708552,8 +708366,7 @@
     "audio": [
      "Mini XLR (1)",
      "3.5mm (1)"
-    ],
-    "about": "Blackmagic’s first box-style camera, the Pyxis 6K includes a full-frame sensor and a built-in OLPF. It features an interchangeable side plate for customizable builds, BP-U battery compatibility, and Blackmagic Cloud sync. It lacks ND filters and ProRes recording, and is criticized by some for its low light performance. "
+    ]
    }
   },
   {
@@ -708610,8 +708423,7 @@
     "audio": [
      "Internal Mic",
      "Lightning (1)"
-    ],
-    "about": "Placeholder"
+    ]
    }
   },
   {
@@ -715064,8 +714876,7 @@
     "audio": [
      "Mini XLR (1)",
      "3.5mm (1)"
-    ],
-    "about": "A streamlined version of the V-Raptor [X] with half the high frame rate capabilities of the original. It also lacks Phantom Track, Extended Highlights, and some live broadcast features."
+    ]
    }
   },
   {
@@ -719846,8 +719657,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Eterna is the first cinema camera with a 55mm-sized sensor; taller than any other and wider than all but the Alexa 65/265 and Blackmagic 17K. This gives it the largest possible sensor area for shooting anamorphic or aspect ratios like 3:2 and 4:3. It also offers film simulation LUTs and an electronic variable ND, and ships with a PL mount adapter.\n\nRaw recording is possible via an external recorder."
+    ]
    }
   },
   {
@@ -720000,8 +719810,7 @@
     "audio": [
      "Internal Mic",
      "3.5mm (1)"
-    ],
-    "about": "The D810 is part of Nikon's high-resolution, full-frame DSLR lineup. It offers a new sensor with no low-pass filter, faster autofocus, uncompressed HDMI output and a flat picture profile for grading."
+    ]
    }
   },
   {
@@ -720265,8 +720074,7 @@
     ],
     "audio": [
      "5-pin XLR (1)"
-    ],
-    "about": "The Alexa 65 features a 65mm sensor roughly three times the size of a standard Alexa, but with the same well-known visual characteristics and color science. It uses an XPL or LPL lens mount, and shoots only with uncompressed Arriraw. It is only available as a rental.\n\nThe Alexa series is widely regarded as the industry standard for digital cinema. Its filmic image, high dynamic range, robust build quality, and simplicity of use frequently make it the choice of Hollywood productions."
+    ]
    }
   },
   {
@@ -721179,8 +720987,7 @@
     "audio": [
      "3.5mm (1)",
      "Internal Mic"
-    ],
-    "about": "The Ronin 4D is a unique, integrated camera and gimbal system. Its built-in features include 4-axis stabilization, a LIDAR focusing system, wireless transmission and control, ND filters and more. Criticism is largely centered around weight, autofocus, rolling shutter and battery life. \n\nDJI also offers the Flex tether system, which allows separating the gimbal head from the camera body.\n\nProRes Raw requires a separate license and can only record to the external ProSSD."
+    ]
    }
   }
  ]
