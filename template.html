@@ -445,10 +445,7 @@ function renderTools(){
     <div class="field"><label>记录模式</label><select id="stMode" onchange="fillFps()"></select></div>
     <div class="grid2">
       <div class="field"><label>帧率</label><select id="stFps"></select></div>
-      <div class="field"><label>码率 Mb/s</label><input id="stMb" type="number" step="1" inputmode="decimal"></div>
-    </div>
-    <div class="grid2">
-      <div class="field"><label>时长 时</label><input id="stH" type="number" min="0" value="1" inputmode="numeric"></div>
+      <div class="field"><label>时长（时）</label><input id="stH" type="number" min="0" value="1" inputmode="numeric"></div>
       <div class="field"><label>分</label><input id="stM" type="number" min="0" max="59" value="0" inputmode="numeric"></div>
     </div>
     <div class="out"><div class="big" id="stOut">—</div><div class="note" id="stNote"></div></div>
@@ -488,19 +485,20 @@ function renderTools(){
     </div>
     <div id="cpOut"></div>
   </div>`;
-  ['stH','stM','stMb'].forEach(id=>{const el=document.getElementById(id); if(el) el.addEventListener('input',calcStorage);});
+  ['stH','stM'].forEach(id=>{const el=document.getElementById(id); if(el) el.addEventListener('input',calcStorage);});
   fillModes(); calcDof(); calcEq(); cpFillFocal();
 }
 
 function camOfSel(){ return D.cameras[+$('#stCam').value]; }
+const hasRate = m => !!(m && (Array.isArray(m.mbps) ? m.mbps.some(n=>typeof n==='number') : (typeof m.mbps==='number' || (m.byFps && Object.values(m.byFps).some(v=>typeof v==='number' || (Array.isArray(v)&&v.some(n=>typeof n==='number')))))));
 function fillModes(){
   const c = camOfSel(); if(!c) return;
-  const ms = c.modes.filter(m=>m.mbps);
+  const ms = c.modes.filter(hasRate);
   $('#stMode').innerHTML = ms.map((m,i)=>`<option value="${i}">${esc(m.mode)} · ${esc(m.codec||'')}</option>`).join('');
   fillFps();
 }
 function fillFps(){
-  const c = camOfSel(); const ms = c.modes.filter(m=>m.mbps);
+  const c = camOfSel(); const ms = c.modes.filter(hasRate);
   const m = ms[+$('#stMode').value] || ms[0]; if(!m) return;
   const rates = new Set();
   if (m.byFps) Object.keys(m.byFps).forEach(k=>rates.add(+k));
@@ -512,7 +510,7 @@ function fillFps(){
   pickMb();
 }
 function pickMb(){
-  const c = camOfSel(); const ms = c.modes.filter(m=>m.mbps);
+  const c = camOfSel(); const ms = c.modes.filter(hasRate);
   const m = ms[+$('#stMode').value] || ms[0]; if(!m) return;
   const fps = +$('#stFps').value;
   const nums = a => a.filter(n=>typeof n==='number');
@@ -520,7 +518,7 @@ function pickMb(){
   if (m.byFps && m.byFps[String(fps)] != null){
     const x = m.byFps[String(fps)];
     v = Array.isArray(x) ? Math.max(...nums(x)) : x;
-    hint = `${fps} fps 数据值`;
+    hint = `${fps} fps 官方码率`;
   }
   if (v == null && m.mbps){
     const arr = Array.isArray(m.mbps) ? nums(m.mbps) : [m.mbps];
@@ -530,17 +528,17 @@ function pickMb(){
       hint = `${fps} fps 在 ${a}–${b} Mb/s 区间插值`;
     } else { v = Math.min(...arr); hint = '按区间下限'; }
   }
-  $('#stMb').value = v ? Math.round(v) : '';
-  window.__mbHint = hint;
+  window.__mb = v || 0;
+  window.__mbHint = v==null ? '' : hint;
   calcStorage();
 }
 function calcStorage(){
-  const mb = +$('#stMb').value;
+  const mb = window.__mb || 0;
   const secs = (+$('#stH').value||0)*3600 + (+$('#stM').value||0)*60;
   if (!mb || !secs){ $('#stOut').textContent='—'; $('#stNote').textContent=''; return; }
   const gb = mb*secs/8/1000;
   $('#stOut').textContent = gb>=1000 ? nfmt(gb/1000,2)+' TB' : nfmt(gb,1)+' GB';
-  $('#stNote').textContent = `按 ${nfmt(mb,0)} Mb/s 估算${window.__mbHint?'（'+window.__mbHint+'）':''} · 每小时 ${nfmt(mb*0.45,1)} GB · 可变码率再多留 5–10%`;
+  $('#stNote').textContent = `官方数据 ${nfmt(mb,0)} Mb/s${window.__mbHint?'（'+window.__mbHint+'）':''} · 每小时 ${nfmt(mb*0.45,1)} GB · 可变码率再多留 5–10%`;
 }
 
 function calcDof(){
