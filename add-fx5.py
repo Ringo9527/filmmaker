@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """向两个数据源 append 一条 Sony FX5（手工录入，官方来源），不改动任何现有条目。"""
-import json, math, pathlib
+import json, os, math, pathlib
 
-BASE = pathlib.Path('/data/filmmaker')
+BASE = pathlib.Path(os.environ.get('FILMMAKER_DATA', pathlib.Path(__file__).resolve().parent))
 TODAY = '2026-12-06'
 
 def mode(name, container, w, h, aspect, codec, bit, chroma, maxFps, mbps=None, mbpsByFps=None, rates=None, note=None):

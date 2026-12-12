@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """把 Cooke AP3（1.5x 变形宽银幕 FF 无反定焦）追加进 lenses-proproduction.json。"""
-import json, shutil
+import json, os, pathlib, shutil
 
-BASE = '/data/filmmaker/lenses-proproduction.json'
+BASE = os.environ.get('FILMMAKER_LENSES', str(pathlib.Path(__file__).resolve().parent / 'lenses-proproduction.json'))
 shutil.copy(BASE, BASE + '.bak-ap3')
 
 d = json.load(open(BASE))

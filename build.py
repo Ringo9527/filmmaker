@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """把三个开源数据集压成自用工具需要的字段，注入单文件 HTML。"""
-import json, re, html, pathlib
+import json, re, html, os, pathlib
 
-BASE = pathlib.Path('/data/filmmaker')
+BASE = pathlib.Path(os.environ.get('FILMMAKER_DATA', pathlib.Path(__file__).resolve().parent))
 
 # ---- 机身「系列」归类（品牌 → 系列 → 型号）----
 import re as _re

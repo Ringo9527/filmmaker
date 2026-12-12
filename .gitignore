@@ -1,1 +1,13 @@
 *.bak*
+
+# 开发文档与调试截图：只留服务器/vault，不进公开仓库
+/CHANGELOG.md
+/HANDOFF.md
+/app-*.png
+/ref-*.png
+/shot-*.png
+/icons-*.png
+/calc-*.png
+/detail-*.png
+*.bundle
+/extract/
