@@ -11,3 +11,9 @@
 /detail-*.png
 *.bundle
 /extract/
+
+# 开发环境不进公开仓库：构建脚本、模板、中间产物（只留数据+资产）
+/build.py
+/add-*.py
+/template*.html
+/merged.json
